@@ -1,4 +1,5 @@
 ---
+title: Showcase
 pageClass: showcase-page
 sidebar: false
 aside: false

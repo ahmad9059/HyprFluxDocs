@@ -1,5 +1,6 @@
 ---
 layout: home
+title: Notes
 sidebar: false
 pageClass: blog-home
 
