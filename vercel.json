@@ -1,9 +1,9 @@
 {
   "cleanUrls": true,
-  "routes": [
-    { "src": "/install", "dest": "/api/install.js" },
-    { "src": "/personal", "dest": "/api/personal.js" },
-    { "src": "/testing", "dest": "/api/testing.js" }
+  "rewrites": [
+    { "source": "/install", "destination": "/api/install" },
+    { "source": "/personal", "destination": "/api/personal" },
+    { "source": "/testing", "destination": "/api/testing" }
   ],
   "headers": [
     {
