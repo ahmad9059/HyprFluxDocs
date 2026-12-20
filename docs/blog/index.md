@@ -19,40 +19,40 @@ hero:
 Release notes and stories describe HyprFlux at their publication dates, and older posts are marked as archived. For maintained guidance, use [Getting Started](/general/quickstart) and the [configuration reference](/hyprland/).
 
 <div class="grid grid-cols-1 gap-6 mt-8">
-  <a href="/blog/release-v1.5.0" class="block border border-gray-800 rounded-2xl p-6 bg-gradient-to-br from-[rgba(30,30,46,0.72)] to-[rgba(17,17,27,0.92)] shadow-lg hover:border-blue-500/50 transition-colors no-underline" style="text-decoration: none;">
+  <a href="/blog/release-v1.5.0" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex items-center justify-between gap-4 mb-2">
-      <span class="text-sm text-gray-400">September 9, 2026</span>
-      <span class="text-xs uppercase tracking-[0.2em] text-blue-400">Current release</span>
+      <span class="text-sm text-[var(--vp-c-text-3)]">September 9, 2026</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)]">Current release</span>
     </div>
-    <div class="text-2xl font-semibold text-white mb-3">HyprFlux ISO v1.5.0 Release</div>
-    <p class="text-gray-400 mb-5">Lua-based Hyprland configuration, unified installation sources, hardware-aware setup, AWWW wallpapers, and reliability improvements.</p>
-    <span class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">Read release note</span>
+    <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">HyprFlux ISO v1.5.0 Release</div>
+    <p class="text-[var(--vp-c-text-2)] mb-5">Lua-based Hyprland configuration, unified installation sources, hardware-aware setup, AWWW wallpapers, and reliability improvements.</p>
+    <span class="inline-flex items-center text-[var(--vp-c-brand-1)] hover:text-[var(--vp-c-brand-2)] transition-colors">Read release note</span>
   </a>
-  <a href="/blog/release-of-hyprflux" class="block border border-gray-800 rounded-2xl p-6 bg-gradient-to-br from-[rgba(30,30,46,0.72)] to-[rgba(17,17,27,0.92)] shadow-lg hover:border-blue-500/50 transition-colors no-underline" style="text-decoration: none;">
+  <a href="/blog/release-of-hyprflux" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex items-center justify-between gap-4 mb-2">
-      <span class="text-sm text-gray-400">March 19, 2026</span>
-      <span class="text-xs uppercase tracking-[0.2em] text-blue-400">Archived release</span>
+      <span class="text-sm text-[var(--vp-c-text-3)]">March 19, 2026</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)]">Archived release</span>
     </div>
-    <div class="text-2xl font-semibold text-white mb-3">HyprFlux ISO v1.0.0 Release</div>
-    <p class="text-gray-400 mb-5">The first stable ISO release of HyprFlux for Arch Linux, with a branded TUI installer, UEFI and BIOS support, and an automated installation flow.</p>
-    <span class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">Read article</span>
+    <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">HyprFlux ISO v1.0.0 Release</div>
+    <p class="text-[var(--vp-c-text-2)] mb-5">The first stable ISO release of HyprFlux for Arch Linux, with a branded TUI installer, UEFI and BIOS support, and an automated installation flow.</p>
+    <span class="inline-flex items-center text-[var(--vp-c-brand-1)] hover:text-[var(--vp-c-brand-2)] transition-colors">Read article</span>
   </a>
-  <a href="/blog/inside-the-hyprflux-desktop" class="block border border-gray-800 rounded-2xl p-6 bg-gradient-to-br from-[rgba(30,30,46,0.72)] to-[rgba(17,17,27,0.92)] shadow-lg hover:border-blue-500/50 transition-colors no-underline" style="text-decoration: none;">
+  <a href="/blog/inside-the-hyprflux-desktop" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex items-center justify-between gap-4 mb-2">
-      <span class="text-sm text-gray-400">March 12, 2026</span>
-      <span class="text-xs uppercase tracking-[0.2em] text-blue-400">Archived article</span>
+      <span class="text-sm text-[var(--vp-c-text-3)]">March 12, 2026</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)]">Archived article</span>
     </div>
-    <div class="text-2xl font-semibold text-white mb-3">Inside the HyprFlux Desktop</div>
-    <p class="text-gray-400 mb-5">A closer look at the tools, structure, and design decisions behind the HyprFlux desktop.</p>
-    <span class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">Read article</span>
+    <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">Inside the HyprFlux Desktop</div>
+    <p class="text-[var(--vp-c-text-2)] mb-5">A closer look at the tools, structure, and design decisions behind the HyprFlux desktop.</p>
+    <span class="inline-flex items-center text-[var(--vp-c-brand-1)] hover:text-[var(--vp-c-brand-2)] transition-colors">Read article</span>
   </a>
-  <a href="/blog/what-is-coming-next" class="block border border-gray-800 rounded-2xl p-6 bg-gradient-to-br from-[rgba(30,30,46,0.72)] to-[rgba(17,17,27,0.92)] shadow-lg hover:border-blue-500/50 transition-colors no-underline" style="text-decoration: none;">
+  <a href="/blog/what-is-coming-next" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex items-center justify-between gap-4 mb-2">
-      <span class="text-sm text-gray-400">March 13, 2026</span>
-      <span class="text-xs uppercase tracking-[0.2em] text-blue-400">Archived update</span>
+      <span class="text-sm text-[var(--vp-c-text-3)]">March 13, 2026</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)]">Archived update</span>
     </div>
-    <div class="text-2xl font-semibold text-white mb-3">What Is Coming Next</div>
-    <p class="text-gray-400 mb-5">A short look at the next priorities for HyprFlux: installer polish, documentation, and refinement.</p>
-    <span class="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors">Read article</span>
+    <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">What Is Coming Next</div>
+    <p class="text-[var(--vp-c-text-2)] mb-5">A short look at the next priorities for HyprFlux: installer polish, documentation, and refinement.</p>
+    <span class="inline-flex items-center text-[var(--vp-c-brand-1)] hover:text-[var(--vp-c-brand-2)] transition-colors">Read article</span>
   </a>
 </div>

@@ -143,6 +143,9 @@
 
 /* Light theme: warm cream palette */
 :root:not(.dark) {
+  --vp-c-white: #fffdf8;
+  --vp-c-black: #2f2b24;
+
   --vp-c-bg: #f6f2e8;
   --vp-c-bg-alt: #efeade;
   --vp-c-bg-elv: #fcf9f2;
@@ -155,6 +158,13 @@
   --vp-c-text-1: #3c3830;
   --vp-c-text-2: #5c574c;
   --vp-c-text-3: #6b655a;
+
+  --vp-c-gray-1: #c9bfae;
+  --vp-c-gray-2: #dcd2c0;
+  --vp-c-gray-3: #e8e0d0;
+  --vp-c-gray-soft: hsla(38, 30%, 55%, 0.14);
+  --vp-c-default-soft: #e6ddcc;
+  --vp-custom-block-details-bg: #e8e0d0;
 
   --vp-code-block-bg: #efeade;
   --vp-code-line-highlight-color: rgba(60, 56, 48, 0.1);
