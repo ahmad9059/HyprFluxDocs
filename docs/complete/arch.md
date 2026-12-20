@@ -1,49 +1,227 @@
----
-title: Prepare Arch Linux for HyprFlux
-description: Prepare a supported existing Arch Linux base before you run the HyprFlux provisioner.
----
+# Arch Linux Installation Guide - Minimal Profile
 
-# Prepare Arch Linux for HyprFlux
+This guide walks you through installing Arch Linux using the `archinstall` script with a minimal desktop profile.
 
-**Goal:** get a supported, up-to-date Arch Linux base ready so you can run the HyprFlux provisioner on it.
+## Prerequisites
 
-This page is for users who want to install Arch Linux themselves and then run HyprFlux on that system. If HyprFlux should install and partition the whole machine, the [HyprFlux ISO](/general/iso-installation) is the shorter path.
+- A computer with UEFI firmware
+- At least 2GB RAM and 20GB storage
+- Stable internet connection
+- USB drive (4GB minimum)
 
-## Install Arch Linux
+## Step 1: Create Bootable USB
 
-Download Arch Linux from the [official download page](https://archlinux.org/download/) and follow the [Arch installation guide](https://wiki.archlinux.org/title/Installation_guide). You can also use the [official archinstall workflow](https://wiki.archlinux.org/title/Archinstall).
+### Download Required Files
 
-Arch installer menus and supported storage options change independently of HyprFlux, so this guide does not repeat version-specific menu labels or partition commands.
+1. Download the latest Arch Linux ISO from the [official website](https://archlinux.org/download/)
+2. Download [Ventoy](https://github.com/ventoy/Ventoy/releases) for your operating system
 
-::: warning Disk operations can destroy data
-Writing installation media, formatting partitions, and selecting an install disk can erase data. Verify every device and back up important files before you follow the Arch installation documentation.
-:::
+### Create Bootable USB
 
-## Required result
+1. Extract the Ventoy archive
+2. Run Ventoy and select your USB drive
+3. Install Ventoy to the USB drive
+4. Copy the Arch Linux ISO file to the USB drive
 
-Before you start HyprFlux, boot into the installed Arch system and confirm that you have:
+> **Note:** For detailed Ventoy instructions, see [this guide](https://itsfoss.com/use-ventoy/)
 
-- an x86_64 Arch Linux installation
-- a non-root user with working `sudo` access
-- an active internet connection
-- at least 4 GB of RAM and 10 GB of free storage
-- `curl`, `git`, and `sudo` available
-- an up-to-date package database and system.
+## Step 2: Boot from USB
 
-Check the base system:
+1. Insert the USB drive and restart your computer
+2. Press the boot menu key (usually F12, F2, or Del) during startup
+3. Select your USB drive from the boot menu
+4. Choose the Arch Linux ISO from Ventoy's menu
+5. Select "Boot in normal mode"
 
-```bash
-uname -m
-findmnt /
-ping -c 3 archlinux.org
-sudo -v
-sudo pacman -Syu
+## Step 3: Connect to Internet
+
+### Wired Connection
+
+Wired connections work automatically - no configuration needed.
+
+### Wireless Connection
+
+Use the `iwctl` utility for WiFi setup:
+
+```sh [sh]
+iwctl
 ```
 
-The architecture should report `x86_64`, and the root filesystem should be mounted normally. Networking should work, and the sudo and system update commands should finish without errors.
+From the `[iwd]#` prompt, list available devices and connect:
 
-## Continue with HyprFlux
+```sh [sh]
+[iwd]# device list
+[iwd]# station wlan0 scan
+[iwd]# station wlan0 get-networks
+[iwd]# station wlan0 connect "Your-WiFi-Name"
+```
 
-Read the safety and backup behavior in the [existing Arch installation guide](/general/installation), then run the HyprFlux provisioner from your normal user account.
+Enter your WiFi password when prompted, then exit with `Ctrl+D`.
 
-The installer installs the desktop package set and services itself, so do not pre-install a desktop environment to satisfy this handoff. If the `pulseaudio` package is installed, migrate to PipeWire before you continue. The current base installer stops on that conflict.
+### Verify Connection
+
+```sh [sh]
+ping -c 3 archlinux.org
+```
+
+## Step 4: Prepare Disk Partitions
+
+### View Available Disks
+
+```sh [sh]
+lsblk
+```
+
+### Create Partitions
+
+Use `cfdisk` to create partitions:
+
+```sh [sh]
+cfdisk /dev/sdX  # Replace X with your disk letter
+```
+
+Create these three partitions:
+
+| Partition   | Size      | Type             | Purpose        |
+| ----------- | --------- | ---------------- | -------------- |
+| `/dev/sdX1` | 512MB     | EFI System       | Boot partition |
+| `/dev/sdX2` | 4-8GB     | Linux swap       | Swap space     |
+| `/dev/sdX3` | Remaining | Linux filesystem | Root partition |
+
+### Format Partitions
+
+Replace `/dev/sdX#` with your actual partition paths:
+
+```sh [sh]
+# Format root partition
+mkfs.ext4 /dev/sdX3
+
+# Format EFI partition
+mkfs.vfat -F 32 /dev/sdX1
+
+# Create swap
+mkswap /dev/sdX2
+```
+
+### Mount Partitions
+
+```sh [sh]
+# Create mount point and mount root
+mkdir /mnt/archinstall
+mount /dev/sdX3 /mnt/archinstall
+
+# Mount EFI partition
+mkdir /mnt/archinstall/boot
+mount /dev/sdX1 /mnt/archinstall/boot
+
+# Enable swap
+swapon /dev/sdX2
+```
+
+## Step 5: Update System and Launch Installer
+
+```sh [sh]
+# Update package database and install latest archinstall
+pacman -Sy archinstall archlinux-keyring
+
+# Launch the installer
+archinstall
+```
+
+## Step 6: Configure Installation
+
+The `archinstall` script will present a menu. Configure each option:
+
+### Required Settings
+
+1. **Locales**
+   - Keyboard layout: Select your keyboard layout
+   - Locale language: Choose your language (e.g., en_US)
+   - Locale encoding: UTF-8 (default)
+
+2. **Mirrors**
+   - Select mirror region closest to your location
+
+3. **Disk configuration**
+   - Choose "Partitioning"
+   - Select "Pre-mounted configuration"
+   - Enter mount point: `/mnt/archinstall`
+
+4. **Swap**
+   - Enable if you created a swap partition
+
+5. **Bootloader**
+   - Recommended: `grub-install` for broader compatibility
+   - Alternative: `systemd-bootctl` for UEFI systems
+
+6. **Hostname**
+   - Enter a name for your computer (e.g., `arch`)
+
+7. **Root password**
+   - Set a strong password for the root account
+
+8. **User account**
+   - Create a regular user account
+   - Add to user account to sudo group access
+
+### Profile and Software
+
+9. **Profile**
+   - Select "Type" → "Minimal"
+   - This installs a base system without desktop environment
+
+10. **Audio**
+    - Select "Pipewire" (modern audio system)
+
+11. **Kernels**
+    - Keep default "linux" kernel
+    - Add "linux-lts" for stability if desired
+
+12. **Network configuration**
+    - Select "Use NetworkManager"
+
+13. **Additional packages**
+    - Add essential packages: `git vim`
+
+14. **Optional repositories**
+    - Enable `multilib` for 32-bit application support
+
+### Final Settings
+
+15. **Timezone**
+    - Select your timezone
+
+16. **Automatic time sync (NTP)**
+    - Leave enabled (recommended)
+
+## Step 7: Install System
+
+1. Review all settings carefully
+2. Select "Install" to begin the installation
+3. Confirm when prompted
+4. Wait for installation to complete (10-30 minutes)
+
+## Step 8: Post-Installation
+
+1. When installation completes, remove the USB drive
+2. Reboot the system:
+
+   ```sh [sh]
+   reboot
+   ```
+
+3. Log in with your user account
+4. Update the system:
+   ```sh [sh]
+   sudo pacman -Syu
+   ```
+
+## Next Steps
+
+Your minimal Arch Linux system is now ready!
+
+**Congratulations!** 🎉 You've successfully installed Arch Linux and can now proudly say "I use Arch, btw!"
+
+::: info Contiune the HyprFlux Installation
+Now go to this -> [HyprFlux Installation](/complete/hyprflux.md)
+:::
