@@ -75,6 +75,84 @@
 }
 
 /**
+ * HyprFlux design tokens
+ * All component colors live here so theme changes stay in one file.
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --hf-gradient-start: #0395cc;
+  --hf-gradient-mid: #41d1ff;
+  --hf-gradient-end: #bd34fe;
+  --hf-accent-highlight: #47caff;
+  --hf-gradient: linear-gradient(
+    135deg,
+    var(--hf-gradient-start) 0%,
+    var(--hf-gradient-mid) 50%,
+    var(--hf-gradient-end) 100%
+  );
+  --hf-brand-gradient: linear-gradient(
+    135deg,
+    var(--vp-c-brand-1),
+    var(--vp-c-brand-3)
+  );
+  --hf-hero-name-gradient: -webkit-linear-gradient(
+    120deg,
+    var(--hf-gradient-end) 30%,
+    var(--hf-gradient-mid)
+  );
+  --hf-hero-image-gradient: linear-gradient(
+    -45deg,
+    var(--hf-gradient-end) 50%,
+    var(--hf-accent-highlight) 50%
+  );
+
+  --hf-on-brand: #ffffff;
+  --hf-link-accent: rgb(96 165 250);
+  --hf-link-accent-hover: rgb(147 197 253);
+
+  --hf-surface-video: #11111b;
+  --hf-border-subtle: rgba(148, 163, 184, 0.18);
+  --hf-border-brand-hover: rgba(3, 149, 204, 0.5);
+  --hf-border-brand-strong: rgba(3, 149, 204, 0.55);
+  --hf-brand-soft: rgba(3, 149, 204, 0.15);
+  --hf-brand-glow: rgba(3, 149, 204, 0.3);
+  --hf-code-inline-bg: rgba(148, 163, 184, 0.1);
+  --hf-dot-bg: rgba(148, 163, 184, 0.3);
+  --hf-dot-hover-bg: rgba(148, 163, 184, 0.5);
+
+  --hf-shadow-video: 0 20px 50px rgba(0, 0, 0, 0.22);
+  --hf-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --hf-shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --hf-shadow-brand: 0 4px 20px var(--hf-brand-glow);
+  --hf-shadow-brand-sm: 0 4px 12px var(--hf-brand-glow);
+
+  --hf-callout-danger-bg: #fee2e2;
+  --hf-callout-danger-text: #7f1d1d;
+  --hf-callout-warning-bg: #fef9c3;
+  --hf-callout-warning-text: #713f12;
+  --hf-callout-info-bg: #dbeafe;
+  --hf-callout-info-text: #1e3a8a;
+  --hf-callout-tip-bg: #dcfce7;
+  --hf-callout-tip-text: #14532d;
+
+  --hf-surface-card: var(--vp-c-bg-soft);
+  --hf-border-card: var(--vp-c-divider);
+  --hf-showcase-card-bg: var(--vp-c-bg-soft);
+  --hf-shimmer-gradient: linear-gradient(
+    90deg,
+    rgba(60, 56, 48, 0.05) 0%,
+    rgba(60, 56, 48, 0.12) 50%,
+    rgba(60, 56, 48, 0.05) 100%
+  );
+  --hf-slider-gradient: linear-gradient(
+    90deg,
+    rgba(60, 56, 48, 0.05) 0%,
+    rgba(60, 56, 48, 0.12) 50%,
+    rgba(60, 56, 48, 0.05) 100%
+  );
+}
+
+/**
  * Component: Button
  * -------------------------------------------------------------------------- */
 
@@ -96,17 +174,8 @@
 
 :root {
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #bd34fe 30%,
-    #41d1ff
-  );
-
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    #bd34fe 50%,
-    #47caff 50%
-  );
+  --vp-home-hero-name-background: var(--hf-hero-name-gradient);
+  --vp-home-hero-image-background-image: var(--hf-hero-image-gradient);
   --vp-home-hero-image-filter: blur(44px);
 }
 
@@ -176,6 +245,35 @@
   --vp-c-bg-elv: #181825;
   /* --vp-c-bg-soft: #fff; */
   --vp-code-block-bg: #11111b;
+
+  --hf-surface-card: #0e0e16;
+  --hf-border-card: rgba(148, 163, 184, 0.15);
+  --hf-showcase-card-bg: linear-gradient(
+    180deg,
+    rgba(30, 30, 46, 0.7),
+    rgba(17, 17, 27, 0.92)
+  );
+  --hf-shimmer-gradient: linear-gradient(
+    90deg,
+    rgba(30, 30, 46, 0.3) 0%,
+    rgba(50, 50, 70, 0.5) 50%,
+    rgba(30, 30, 46, 0.3) 100%
+  );
+  --hf-slider-gradient: linear-gradient(
+    90deg,
+    rgba(30, 30, 46, 0.2) 0%,
+    rgba(50, 50, 70, 0.4) 50%,
+    rgba(30, 30, 46, 0.2) 100%
+  );
+
+  --hf-callout-danger-bg: #7f1d1d;
+  --hf-callout-danger-text: #fecaca;
+  --hf-callout-warning-bg: #713f12;
+  --hf-callout-warning-text: #fef08a;
+  --hf-callout-info-bg: #1e3a8a;
+  --hf-callout-info-text: #bfdbfe;
+  --hf-callout-tip-bg: #14532d;
+  --hf-callout-tip-text: #bbf7d0;
 }
 
 /* Performance: Font rendering optimization */

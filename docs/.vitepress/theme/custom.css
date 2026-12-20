@@ -9,35 +9,27 @@
 }
 
 .custom-block.danger {
-  @apply bg-red-100 text-red-900 rounded-xl;
+  @apply rounded-xl;
+  background-color: var(--hf-callout-danger-bg);
+  color: var(--hf-callout-danger-text);
 }
 
 .custom-block.warning {
-  @apply bg-yellow-100 text-yellow-900 rounded-xl;
+  @apply rounded-xl;
+  background-color: var(--hf-callout-warning-bg);
+  color: var(--hf-callout-warning-text);
 }
 
 .custom-block.info {
-  @apply bg-blue-100 text-blue-900 rounded-xl;
+  @apply rounded-xl;
+  background-color: var(--hf-callout-info-bg);
+  color: var(--hf-callout-info-text);
 }
 
 .custom-block.tip {
-  @apply bg-green-100 text-green-900 rounded-xl;
-}
-
-.dark .custom-block.danger {
-  @apply bg-red-900 text-red-200;
-}
-
-.dark .custom-block.warning {
-  @apply bg-yellow-900 text-yellow-200;
-}
-
-.dark .custom-block.info {
-  @apply bg-blue-900 text-blue-200;
-}
-
-.dark .custom-block.tip {
-  @apply bg-green-900 text-green-200;
+  @apply rounded-xl;
+  background-color: var(--hf-callout-tip-bg);
+  color: var(--hf-callout-tip-text);
 }
 
 img video {
@@ -98,10 +90,10 @@ img video {
 
 .showcase-page .showcase-video-wrap video {
   width: 100%;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid var(--hf-border-subtle);
   border-radius: 18px;
-  background: #11111b;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  background: var(--hf-surface-video);
+  box-shadow: var(--hf-shadow-video);
 }
 
 /* Showcase hero header */
@@ -115,7 +107,7 @@ img video {
   font-size: 3rem;
   font-weight: 700;
   margin: 0 0 0.75rem;
-  background: linear-gradient(135deg, #0395cc 0%, #41d1ff 50%, #bd34fe 100%);
+  background: var(--hf-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -145,9 +137,9 @@ img video {
 .showcase-page .showcase-card {
   display: block;
   overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--hf-border-card);
   border-radius: 18px;
-  background: var(--vp-c-bg-soft);
+  background: var(--hf-showcase-card-bg);
   text-decoration: none;
   transition:
     transform 0.18s ease,
@@ -160,12 +152,7 @@ img video {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(30, 30, 46, 0.3) 0%,
-    rgba(50, 50, 70, 0.5) 50%,
-    rgba(30, 30, 46, 0.3) 100%
-  );
+  background: var(--hf-shimmer-gradient);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 18px;
@@ -195,16 +182,7 @@ img video {
 
 .showcase-page .showcase-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(3, 149, 204, 0.55);
-}
-
-.dark .showcase-page .showcase-card {
-  border-color: rgba(148, 163, 184, 0.18);
-  background: linear-gradient(
-    180deg,
-    rgba(30, 30, 46, 0.7),
-    rgba(17, 17, 27, 0.92)
-  );
+  border-color: var(--hf-border-brand-strong);
 }
 
 .showcase-page .showcase-card img {
@@ -312,7 +290,7 @@ img video {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0 0 0.5rem;
-  background: linear-gradient(135deg, #0395cc 0%, #41d1ff 50%, #bd34fe 100%);
+  background: var(--hf-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -338,13 +316,8 @@ img video {
 .download-page .slider-wrapper {
   overflow: hidden;
   border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  background: linear-gradient(
-    90deg,
-    rgba(14, 14, 22, 0.5) 0%,
-    rgba(30, 30, 46, 0.8) 50%,
-    rgba(14, 14, 22, 0.5) 100%
-  );
+  border: 1px solid var(--hf-border-card);
+  background: var(--hf-surface-card);
   background-size: 200% 100%;
   line-height: 0;
 }
@@ -353,12 +326,7 @@ img video {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(30, 30, 46, 0.2) 0%,
-    rgba(50, 50, 70, 0.4) 50%,
-    rgba(30, 30, 46, 0.2) 100%
-  );
+  background: var(--hf-slider-gradient);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 10px;
@@ -458,7 +426,7 @@ img video {
   font-size: 3rem;
   font-weight: 700;
   margin: 0 0 0.75rem;
-  background: linear-gradient(135deg, #0395cc 0%, #41d1ff 50%, #bd34fe 100%);
+  background: var(--hf-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -484,13 +452,8 @@ img video {
 .download-page .slider-wrapper {
   overflow: hidden;
   border-radius: 12px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-}
-
-.dark .download-page .slider-wrapper {
-  border-color: rgba(148, 163, 184, 0.15);
-  background: #0e0e16;
+  border: 1px solid var(--hf-border-card);
+  background: var(--hf-surface-card);
 }
 
 .download-page .slider-track {
@@ -523,7 +486,7 @@ img video {
   height: 10px;
   border-radius: 50%;
   border: none;
-  background: rgba(148, 163, 184, 0.3);
+  background: var(--hf-dot-bg);
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -532,7 +495,7 @@ img video {
 }
 
 .download-page .slider-dot:hover {
-  background: rgba(148, 163, 184, 0.5);
+  background: var(--hf-dot-hover-bg);
 }
 
 .download-page .slider-dot.active {
@@ -556,8 +519,8 @@ img video {
 }
 
 .download-page .download-card {
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
+  background: var(--hf-surface-card);
+  border: 1px solid var(--hf-border-card);
   border-radius: 12px;
   padding: 1.25rem 1rem;
   text-align: center;
@@ -566,14 +529,9 @@ img video {
     border-color 0.2s ease;
 }
 
-.dark .download-page .download-card {
-  background: #0e0e16;
-  border-color: rgba(148, 163, 184, 0.15);
-}
-
 .download-page .download-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(3, 149, 204, 0.5);
+  border-color: var(--hf-border-brand-hover);
 }
 
 .download-page .download-card-label {
@@ -583,7 +541,7 @@ img video {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   padding: 0.2rem 0.6rem;
-  background: rgba(3, 149, 204, 0.15);
+  background: var(--hf-brand-soft);
   color: var(--vp-c-brand-1);
   border-radius: 9999px;
   margin-bottom: 0.5rem;
@@ -605,8 +563,8 @@ img video {
 .download-page .download-btn {
   display: inline-block;
   padding: 0.6rem 1.25rem;
-  background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
-  color: white !important;
+  background: var(--hf-brand-gradient);
+  color: var(--hf-on-brand) !important;
   font-weight: 600;
   font-size: 0.875rem;
   border-radius: 8px;
@@ -618,7 +576,7 @@ img video {
 
 .download-page .download-btn:hover {
   transform: scale(1.02);
-  box-shadow: 0 4px 20px rgba(3, 149, 204, 0.3);
+  box-shadow: var(--hf-shadow-brand);
 }
 
 /* Requirements grid */
@@ -631,14 +589,9 @@ img video {
 
 .download-page .requirement-item {
   padding: 0.75rem;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
+  background: var(--hf-surface-card);
+  border: 1px solid var(--hf-border-card);
   border-radius: 10px;
-}
-
-.dark .download-page .requirement-item {
-  background: #0e0e16;
-  border-color: rgba(148, 163, 184, 0.15);
 }
 
 .download-page .requirement-content {
@@ -670,14 +623,9 @@ img video {
   align-items: flex-start;
   gap: 0.875rem;
   padding: 0.875rem;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
+  background: var(--hf-surface-card);
+  border: 1px solid var(--hf-border-card);
   border-radius: 10px;
-}
-
-.dark .download-page .step-item {
-  background: #0e0e16;
-  border-color: rgba(148, 163, 184, 0.15);
 }
 
 .download-page .step-number {
@@ -686,8 +634,8 @@ img video {
   justify-content: center;
   width: 2rem;
   height: 2rem;
-  background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
-  color: white;
+  background: var(--hf-brand-gradient);
+  color: var(--hf-on-brand);
   font-weight: 700;
   font-size: 0.875rem;
   border-radius: 50%;
@@ -714,7 +662,7 @@ img video {
 .download-page .step-content code {
   font-size: 0.75rem;
   padding: 0.1rem 0.3rem;
-  background: rgba(148, 163, 184, 0.1);
+  background: var(--hf-code-inline-bg);
   border-radius: 4px;
 }
 
@@ -739,11 +687,11 @@ img video {
 
 /* Hero button text visibility fix */
 .VPHero .actions .VPButton {
-  color: white !important;
+  color: var(--hf-on-brand) !important;
 }
 
 .VPHero .actions .VPButton.medium.brand {
-  color: white !important;
+  color: var(--hf-on-brand) !important;
   background-color: var(--vp-button-brand-bg);
   border-color: var(--vp-button-brand-border);
 }
@@ -763,40 +711,36 @@ img video {
   color: var(--vp-c-text-2) !important;
 }
 
-/* Custom button text visibility fix - ensure white text on blue buttons */
+/* Custom button text visibility fix - ensure readable text on brand buttons */
 .vp-doc a#c1-a.inline-flex {
-  color: white !important;
+  color: var(--hf-on-brand) !important;
 }
 
 .vp-doc a#c1-a.inline-flex:hover {
-  color: white !important;
+  color: var(--hf-on-brand) !important;
 }
 
 .vp-doc a#c1-a.inline-flex.text-blue-400 {
-  color: rgb(96 165 250) !important;
+  color: var(--hf-link-accent) !important;
 }
 
 .vp-doc a#c1-a.inline-flex.text-blue-400:hover {
-  color: rgb(147 197 253) !important;
+  color: var(--hf-link-accent-hover) !important;
 }
 
 /* Installation cards - theme aware */
 .install-card {
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--hf-border-card);
   border-radius: 1rem;
   padding: 1.5rem;
-  background: var(--vp-c-bg-soft);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  background: var(--hf-surface-card);
+  box-shadow: var(--hf-shadow-card);
   transition: all 0.2s ease;
-}
-
-.dark .install-card {
-  background: #0e0e16;
 }
 
 .install-card:hover {
   border-color: var(--vp-c-brand-1);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--hf-shadow-card-hover);
 }
 
 .install-card h3 {
@@ -812,10 +756,10 @@ img video {
   align-items: center;
   margin-top: 1.5rem;
   padding: 0.75rem 2rem;
-  background: linear-gradient(135deg, var(--vp-c-brand-1), var(--vp-c-brand-3));
+  background: var(--hf-brand-gradient);
   border: none;
   border-radius: 0.5rem;
-  color: white !important;
+  color: var(--hf-on-brand) !important;
   font-weight: 500;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -823,7 +767,7 @@ img video {
 
 .install-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(3, 149, 204, 0.3);
+  box-shadow: var(--hf-shadow-brand-sm);
 }
 
 .install-btn-outline {
@@ -831,7 +775,7 @@ img video {
   align-items: center;
   padding: 0.5rem 1rem;
   background: transparent;
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--hf-border-card);
   border-radius: 0.5rem;
   color: var(--vp-c-text-1);
   font-weight: 500;
@@ -840,7 +784,7 @@ img video {
 }
 
 .install-btn-outline:hover {
-  background: var(--vp-c-bg-soft);
+  background: var(--hf-surface-card);
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }

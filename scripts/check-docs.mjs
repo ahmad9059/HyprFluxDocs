@@ -112,7 +112,23 @@ async function markdownFiles(directory) {
   return files;
 }
 
+const markdownColorRules = [
+  {
+    pattern: /\b(?:[a-z-]+:)*(?:text|bg|border|from|to|via|ring|fill|stroke)-(?:white|black|(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?)(?:\/\d+)?\b/,
+    description: "hardcoded Tailwind color utility",
+  },
+  {
+    pattern: /\b(?:text|bg|border|from|to|via|ring|fill|stroke)-\[[^\]]*(?:#[0-9a-f]{3,8}|rgba?\(|hsla?\()[^\]]*\]/i,
+    description: "hardcoded arbitrary color utility",
+  },
+  {
+    pattern: /\bstyle\s*=\s*["'][^"']*(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|\b(?:white|black)\b)[^"']*["']/i,
+    description: "hardcoded color in inline style",
+  },
+];
+
 for (const file of await markdownFiles(docs)) {
+  const relativeFile = path.relative(docs, file).replaceAll(path.sep, "/");
   const content = await readFile(file, "utf8");
   const assetReferences = [
     ...content.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+[^)]*)?\)/g),
@@ -127,7 +143,26 @@ for (const file of await markdownFiles(docs)) {
       : path.resolve(path.dirname(file), cleanReference);
     if (!existsSync(assetPath)) errors.push(`${path.relative(root, file)} references missing asset: ${reference}`);
   }
+
+  if (!relativeFile.startsWith("plans/")) {
+    content.split("\n").forEach((line, index) => {
+      for (const rule of markdownColorRules) {
+        if (rule.pattern.test(line)) {
+          errors.push(`${path.relative(root, file)}:${index + 1} has a ${rule.description}; use theme variables instead`);
+        }
+      }
+    });
+  }
 }
+
+const customCssPath = path.join(root, "docs/.vitepress/theme/custom.css");
+const customCssLines = (await readFile(customCssPath, "utf8")).split("\n");
+const hardcodedColorLiteral = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(/;
+customCssLines.forEach((line, index) => {
+  if (hardcodedColorLiteral.test(line)) {
+    errors.push(`docs/.vitepress/theme/custom.css:${index + 1} uses a hardcoded color; use a token from style.css`);
+  }
+});
 
 if (existsSync(source)) {
   for (const ownerFile of [
