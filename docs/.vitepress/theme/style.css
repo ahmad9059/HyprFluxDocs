@@ -141,6 +141,25 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+/* Light theme: warm cream palette */
+:root:not(.dark) {
+  --vp-c-bg: #f6f2e8;
+  --vp-c-bg-alt: #efeade;
+  --vp-c-bg-elv: #fcf9f2;
+  --vp-c-bg-soft: #efeade;
+
+  --vp-c-border: #ddd5c5;
+  --vp-c-divider: #e2dacb;
+  --vp-c-gutter: #d6cdbc;
+
+  --vp-c-text-1: #3c3830;
+  --vp-c-text-2: #5c574c;
+  --vp-c-text-3: #6b655a;
+
+  --vp-code-block-bg: #efeade;
+  --vp-code-line-highlight-color: rgba(60, 56, 48, 0.1);
+}
+
 .dark {
   --vp-c-bg: #0e0e16;
   --vp-c-bg-alt: #11111b;
