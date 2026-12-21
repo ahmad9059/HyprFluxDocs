@@ -1,12 +1,12 @@
 {
   "packageManager": "pnpm@11.3.0",
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.12",
-    "tailwindcss": "^4.1.12",
-    "terser": "^5.46.1",
-    "vite": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "terser": "^5.51.4",
+    "vite": "^8.4.4",
     "vite-plugin-compression": "^0.5.1",
-    "vitepress": "^2.0.0-alpha.11"
+    "vitepress": "^2.0.0-alpha.21"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs",
@@ -16,7 +16,7 @@
     "build": "vitepress build docs"
   },
   "dependencies": {
-    "@catppuccin/vitepress": "^0.1.2",
-    "vitepress-plugin-group-icons": "^1.6.3"
+    "@catppuccin/vitepress": "^0.1.4",
+    "vitepress-plugin-group-icons": "^1.8.2"
   }
 }

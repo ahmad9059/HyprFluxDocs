@@ -293,3 +293,56 @@ html {
   content-visibility: auto;
   contain-intrinsic-size: 0 500px;
 }
+
+/* Route transitions */
+@keyframes hf-route-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hf-route-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.hf-route-transition .VPContent {
+  animation: hf-route-fade 0.3s ease both;
+}
+
+html.hf-route-transition .VPContent .vp-doc > div,
+html.hf-route-transition .VPContent .VPHome,
+html.hf-route-transition .VPContent .VPPage,
+html.hf-route-transition .VPContent .NotFound {
+  animation: hf-route-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.hf-route-transition .VPContent,
+  html.hf-route-transition .VPContent .vp-doc > div,
+  html.hf-route-transition .VPContent .VPHome,
+  html.hf-route-transition .VPContent .VPPage,
+  html.hf-route-transition .VPContent .NotFound {
+    animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}

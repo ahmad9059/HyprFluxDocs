@@ -8,6 +8,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 const canonicalOrigin = "https://www.hyprflux.dev";
 
+const sidebarIcon = (icon: string) =>
+  `<span class="hf-sidebar-icon" data-icon="${icon}" aria-hidden="true"></span>`;
+const sidebarLabel = (icon: string, text: string) =>
+  `${sidebarIcon(icon)}<span class="hf-sidebar-label">${text}</span>`;
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "HyprFlux",
@@ -55,6 +60,15 @@ export default defineConfig({
       md.use(groupIconMdPlugin, {
         titleBar: { includeSnippet: true },
       });
+
+      const defaultImageRule = md.renderer.rules.image;
+      md.renderer.rules.image = (tokens, idx, options, env, self) => {
+        tokens[idx].attrSet("loading", "lazy");
+        tokens[idx].attrSet("decoding", "async");
+        return defaultImageRule
+          ? defaultImageRule(tokens, idx, options, env, self)
+          : self.renderToken(tokens, idx, options);
+      };
     },
   },
   vite: {
@@ -63,6 +77,16 @@ export default defineConfig({
       groupIconVitePlugin({
         customIcon: {
           sh: localIconLoader(import.meta.url, "../assets/bash.svg"),
+          bash: "logos:bash-icon",
+          shell: "logos:bash-icon",
+          lua: "logos:lua",
+          text: "vscode-icons:file-type-text",
+          ini: "vscode-icons:file-type-ini",
+          vim: "logos:vim",
+          conf: "vscode-icons:file-type-config",
+          config: "vscode-icons:file-type-config",
+          yaml: "vscode-icons:file-type-yaml",
+          json: "vscode-icons:file-type-json",
         },
       }),
     ],
@@ -97,157 +121,157 @@ export default defineConfig({
 
     sidebar: [
       {
-        text: "Getting Started",
+        text: sidebarLabel("rocket", "Getting Started"),
         collapsed: false,
         items: [
-          { text: "Quick Start", link: "/general/quickstart.md" },
-          { text: "Download ISO", link: "/general/download.md" },
-          { text: "Showcase", link: "/general/showcase.md" },
+          { text: sidebarLabel("sparkles", "Quick Start"), link: "/general/quickstart.md" },
+          { text: sidebarLabel("download", "Download ISO"), link: "/general/download.md" },
+          { text: sidebarLabel("images", "Showcase"), link: "/general/showcase.md" },
         ],
       },
       {
-        text: "ISO Installation",
+        text: sidebarLabel("disc-3", "ISO Installation"),
         collapsed: false,
         items: [
           {
-            text: "ISO installation",
+            text: sidebarLabel("disc-3", "ISO installation"),
             link: "/general/iso-installation.md",
           },
         ],
       },
       {
-        text: "Existing Arch Installation",
+        text: sidebarLabel("archlinux", "Existing Arch Installation"),
         collapsed: false,
         items: [
           {
-            text: "Install on existing Arch",
+            text: sidebarLabel("terminal", "Install on existing Arch"),
             link: "/general/installation.md",
           },
           {
-            text: "Prepare Arch Linux",
+            text: sidebarLabel("archlinux", "Prepare Arch Linux"),
             link: "/complete/arch.md",
           },
         ],
       },
       {
-        text: "Operations",
+        text: sidebarLabel("wrench", "Operations"),
         collapsed: false,
         items: [
-          { text: "Hardware and Generated State", link: "/general/hardware.md" },
-          { text: "Troubleshooting", link: "/general/troubleshooting.md" },
+          { text: sidebarLabel("cpu", "Hardware and Generated State"), link: "/general/hardware.md" },
+          { text: sidebarLabel("life-buoy", "Troubleshooting"), link: "/general/troubleshooting.md" },
         ],
       },
       {
-        text: "Keybindings",
+        text: sidebarLabel("keyboard", "Keybindings"),
         collapsed: false,
         items: [
           {
-            text: "Hyprland",
+            text: sidebarLabel("keyboard", "Hyprland"),
             link: "/keybindings/hyprland.md",
           },
-          { text: "Neovim", link: "/keybindings/neovim.md" },
-          { text: "Tmux", link: "/keybindings/tmux.md" },
+          { text: sidebarLabel("neovim", "Neovim"), link: "/keybindings/neovim.md" },
+          { text: sidebarLabel("tmux", "Tmux"), link: "/keybindings/tmux.md" },
         ],
       },
       {
-        text: "Components",
+        text: sidebarLabel("layout-grid", "Components"),
         collapsed: false,
         items: [
           {
-            text: "Hyprland overview",
+            text: sidebarLabel("hyprland", "Hyprland overview"),
             link: "/features/hyprland.md",
           },
-          { text: "Hyprlock", link: "/features/hyprlock.md" },
-          { text: "Waybar", link: "/features/waybar.md" },
-          { text: "Rofi", link: "/features/rofi.md" },
-          { text: "SwayNC", link: "/features/swaync.md" },
-          { text: "Wlogout", link: "/features/wlogout.md" },
-          { text: "Wallpapers", link: "/features/wallpapers.md" },
-          { text: "Kitty", link: "/features/kitty.md" },
-          { text: "GTK and Qt Theming", link: "/features/qt-theming.md" },
-          { text: "Yazi", link: "/features/yazi.md" },
-          { text: "Neovim", link: "/features/nvim.md" },
-          { text: "Cava", link: "/features/cava.md" },
+          { text: sidebarLabel("lock", "Hyprlock"), link: "/features/hyprlock.md" },
+          { text: sidebarLabel("panels-top-left", "Waybar"), link: "/features/waybar.md" },
+          { text: sidebarLabel("search", "Rofi"), link: "/features/rofi.md" },
+          { text: sidebarLabel("bell", "SwayNC"), link: "/features/swaync.md" },
+          { text: sidebarLabel("power", "Wlogout"), link: "/features/wlogout.md" },
+          { text: sidebarLabel("image", "Wallpapers"), link: "/features/wallpapers.md" },
+          { text: sidebarLabel("square-terminal", "Kitty"), link: "/features/kitty.md" },
+          { text: sidebarLabel("palette", "GTK and Qt Theming"), link: "/features/qt-theming.md" },
+          { text: sidebarLabel("folder-open", "Yazi"), link: "/features/yazi.md" },
+          { text: sidebarLabel("neovim", "Neovim"), link: "/features/nvim.md" },
+          { text: sidebarLabel("audio-lines", "Cava"), link: "/features/cava.md" },
         ],
       },
       {
-        text: "Hyprland config reference",
+        text: sidebarLabel("file-code-2", "Hyprland config reference"),
         collapsed: false,
         items: [
           {
-            text: "Configuration architecture",
+            text: sidebarLabel("folder-tree", "Configuration architecture"),
             link: "/hyprland/index.md",
           },
           {
-            text: "hyprland.lua",
+            text: sidebarLabel("file-code-2", "hyprland.lua"),
             link: "/hyprland/hyprland.md",
           },
           {
-            text: "user-defaults.lua",
+            text: sidebarLabel("sliders-horizontal", "user-defaults.lua"),
             link: "/hyprland/01-userdefaults.md",
           },
           {
-            text: "env-variables.lua",
+            text: sidebarLabel("variable", "env-variables.lua"),
             link: "/hyprland/envariables.md",
           },
           {
-            text: "user-settings.lua",
+            text: sidebarLabel("sliders-horizontal", "user-settings.lua"),
             link: "/hyprland/usersettings.md",
           },
           {
-            text: "user-decorations.lua",
+            text: sidebarLabel("sparkles", "user-decorations.lua"),
             link: "/hyprland/userdecorations.md",
           },
           {
-            text: "user-animations.lua",
+            text: sidebarLabel("zap", "user-animations.lua"),
             link: "/hyprland/animation.md",
           },
-          { text: "keybinds.lua", link: "/hyprland/keybinding.md" },
+          { text: sidebarLabel("keyboard", "keybinds.lua"), link: "/hyprland/keybinding.md" },
           {
-            text: "user-keybinds.lua",
+            text: sidebarLabel("keyboard", "user-keybinds.lua"),
             link: "/hyprland/userkeybindings.md",
           },
           {
-            text: "window-rules.lua",
+            text: sidebarLabel("app-window", "window-rules.lua"),
             link: "/hyprland/windowrules.md",
           },
           {
-            text: "workspaces.lua + workspace-rules.lua",
+            text: sidebarLabel("layout-grid", "workspaces.lua + workspace-rules.lua"),
             link: "/hyprland/workspaces.md",
           },
           {
-            text: "startup-apps.lua",
+            text: sidebarLabel("rocket", "startup-apps.lua"),
             link: "/hyprland/startup_apps.md",
           },
-          { text: "monitors.lua", link: "/hyprland/monitors.md" },
-          { text: "hyprlock.conf", link: "/hyprland/hyprlock.md" },
-          { text: "hypridle.conf", link: "/hyprland/hypridle.md" },
+          { text: sidebarLabel("monitor", "monitors.lua"), link: "/hyprland/monitors.md" },
+          { text: sidebarLabel("lock", "hyprlock.conf"), link: "/hyprland/hyprlock.md" },
+          { text: sidebarLabel("timer", "hypridle.conf"), link: "/hyprland/hypridle.md" },
           {
-            text: "application-style.conf",
+            text: sidebarLabel("palette", "application-style.conf"),
             link: "/hyprland/application-style.md",
           },
-          { text: "hypr/scripts/", link: "/hyprland/scripts.md" },
+          { text: sidebarLabel("square-terminal", "hypr/scripts/"), link: "/hyprland/scripts.md" },
         ],
       },
       {
-        text: "Blog",
+        text: sidebarLabel("newspaper", "Blog"),
         collapsed: false,
         items: [
-          { text: "Overview", link: "/blog/" },
+          { text: sidebarLabel("newspaper", "Overview"), link: "/blog/" },
           {
-            text: "HyprFlux v1.5.0 Release",
+            text: sidebarLabel("tag", "HyprFlux v1.5.0 Release"),
             link: "/blog/release-v1.5.0.md",
           },
           {
-            text: "Release of HyprFlux",
+            text: sidebarLabel("archive", "Release of HyprFlux"),
             link: "/blog/release-of-hyprflux.md",
           },
           {
-            text: "Inside the HyprFlux Desktop",
+            text: sidebarLabel("monitor", "Inside the HyprFlux Desktop"),
             link: "/blog/inside-the-hyprflux-desktop.md",
           },
           {
-            text: "What Is Coming Next",
+            text: sidebarLabel("compass", "What Is Coming Next"),
             link: "/blog/what-is-coming-next.md",
           },
         ],

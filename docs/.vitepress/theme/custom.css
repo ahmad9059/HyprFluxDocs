@@ -45,17 +45,75 @@ img video {
   margin-top: 10px;
   overflow: hidden;
 }
-@media (min-width: 768px) {
-  .image-src {
-    min-width: 480px;
-    min-height: 480px;
-    margin-top: 20px;
-    margin-left: 60px;
-  }
-  .image-bg {
-    margin-top: 20px;
-    margin-left: 50px;
-  }
+/* Sidebar item icons */
+.hf-sidebar-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  flex: none;
+  vertical-align: -3px;
+  color: var(--vp-c-text-3);
+  transition:
+    color 0.25s,
+    transform 0.25s;
+}
+
+.hf-sidebar-icon::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask: var(--hf-sidebar-icon) center / contain no-repeat;
+  mask: var(--hf-sidebar-icon) center / contain no-repeat;
+}
+
+.VPSidebarItem.level-0 > .item .hf-sidebar-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  background-color: transparent;
+  color: var(--vp-c-brand-1);
+  vertical-align: -3px;
+}
+
+.VPSidebarItem.level-0 > .item .hf-sidebar-icon::before {
+  width: 100%;
+  height: 100%;
+}
+
+.VPSidebarItem .link:hover .hf-sidebar-icon,
+.VPSidebarItem.is-active > .item .hf-sidebar-icon {
+  color: var(--vp-c-brand-1);
+}
+
+.VPSidebarItem .link:hover .hf-sidebar-icon {
+  transform: translateX(1px);
+}
+
+/* Code block language icon sitting beside the built-in label */
+.vp-doc [class*='language-'] > span.lang {
+  display: inline-flex;
+  align-items: center;
+  top: 4px;
+  right: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vp-code-lang-color);
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+
+.vp-doc [class*='language-'] > span.lang::before {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  vertical-align: 0;
 }
 
 .blog-home .VPHero .name,
@@ -100,7 +158,7 @@ img video {
 .showcase-page .showcase-hero {
   text-align: center;
   margin-bottom: 2rem;
-  padding: 0.2rem 0;
+  padding: 0;
 }
 
 .showcase-page .showcase-hero h1 {
@@ -202,22 +260,17 @@ img video {
 }
 
 /* Showcase page - full width layout */
-.showcase-page .VPContent {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
 .showcase-page .vp-doc {
   max-width: 1400px !important;
-  padding: 2rem 3rem;
+  padding: 0 3rem 2rem;
   margin: 0 auto;
 }
 
-.showcase-page .container {
+.showcase-page .VPDoc .container {
   max-width: 100% !important;
 }
 
-.showcase-page .content {
+.showcase-page .VPDoc .content {
   max-width: 100% !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
@@ -225,7 +278,7 @@ img video {
 
 @media (max-width: 768px) {
   .showcase-page .vp-doc {
-    padding: 1.5rem 1rem;
+    padding: 0 1rem 1.5rem;
   }
 
   .showcase-page .showcase-hero h1 {
@@ -238,42 +291,17 @@ img video {
 }
 
 /* Download page styles */
-.download-page .VPContent {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  padding-top: 0 !important;
-}
-
-.download-page .VPNav {
-  padding-left: 7rem !important;
-  padding-right: 7rem !important;
-}
-
-.download-page .VPNav .container {
-  max-width: 100% !important;
-}
-
-.download-page .VPNav .VPNavBar {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  border-bottom: none !important;
-}
-
-.download-page .divider {
-  display: none !important;
-}
-
 .download-page .vp-doc {
   max-width: 1000px !important;
-  padding: 1rem 2rem 1.25rem;
+  padding: 0 2rem 1.25rem;
   margin: 0 auto;
 }
 
-.download-page .container {
+.download-page .VPDoc .container {
   max-width: 100% !important;
 }
 
-.download-page .content {
+.download-page .VPDoc .content {
   max-width: 100% !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
@@ -283,13 +311,13 @@ img video {
 .download-page .download-hero {
   text-align: center;
   margin-bottom: 1.25rem;
-  padding-top: 3rem;
+  padding-top: 0;
 }
 
 .download-page .download-hero h1 {
-  font-size: 2.5rem;
+  font-size: 3rem;
   font-weight: 700;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
   background: var(--hf-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -299,26 +327,28 @@ img video {
 }
 
 .download-page .download-subtitle {
-  font-size: 1rem;
+  font-size: 1.125rem;
   color: var(--vp-c-text-2);
-  max-width: 550px;
+  max-width: 600px;
   margin: 0 auto;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 /* Image slider - CSS animation */
 .download-page .slider-container {
-  margin: 0.75rem auto 1.25rem;
+  margin: 1.5rem auto 2rem;
   position: relative;
-  max-width: 700px;
+  max-width: 800px;
 }
 
 .download-page .slider-wrapper {
+  position: relative;
   overflow: hidden;
-  border-radius: 10px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
   border: 1px solid var(--hf-border-card);
   background: var(--hf-surface-card);
-  background-size: 200% 100%;
   line-height: 0;
 }
 
@@ -329,7 +359,7 @@ img video {
   background: var(--hf-slider-gradient);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
-  border-radius: 10px;
+  border-radius: 12px;
   z-index: 0;
 }
 
@@ -349,6 +379,8 @@ img video {
 
 .download-page .slider-track {
   display: flex;
+  width: 100%;
+  height: 100%;
   animation: slide 27s infinite ease-in-out;
   position: relative;
   z-index: 1;
@@ -398,19 +430,24 @@ img video {
 }
 
 .download-page .slider-slide {
+  flex: 0 0 100%;
+  width: 100%;
   min-width: 100%;
-  flex-shrink: 0;
+  height: 100%;
+  position: relative;
 }
 
 .download-page .slider-slide picture {
   display: block;
   position: relative;
+  width: 100%;
+  height: 100%;
   z-index: 2;
 }
 
 .download-page .slider-slide img {
   width: 100%;
-  height: 280px;
+  height: 100%;
   object-fit: cover;
   display: block;
   margin: 0;
@@ -420,87 +457,6 @@ img video {
 
 .download-page .slider-dots {
   display: none;
-}
-
-.download-page .download-hero h1 {
-  font-size: 3rem;
-  font-weight: 700;
-  margin: 0 0 0.75rem;
-  background: var(--hf-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.download-page .download-subtitle {
-  font-size: 1.125rem;
-  color: var(--vp-c-text-2);
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-/* Image slider */
-.download-page .slider-container {
-  margin: 1.5rem 0 2rem;
-  position: relative;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.download-page .slider-wrapper {
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--hf-border-card);
-  background: var(--hf-surface-card);
-}
-
-.download-page .slider-track {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-}
-
-.download-page .slider-slide {
-  min-width: 100%;
-  position: relative;
-}
-
-.download-page .slider-slide img {
-  width: 100%;
-  height: auto;
-  max-height: 350px;
-  object-fit: cover;
-  display: block;
-}
-
-.download-page .slider-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.download-page .slider-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: none;
-  background: var(--hf-dot-bg);
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-  padding: 0;
-}
-
-.download-page .slider-dot:hover {
-  background: var(--hf-dot-hover-bg);
-}
-
-.download-page .slider-dot.active {
-  background: var(--vp-c-brand-1);
-  transform: scale(1.2);
 }
 
 /* Download cards grid */
@@ -513,9 +469,26 @@ img video {
   padding-bottom: 4px;
 }
 
-/* Hide next/prev navigation on download page */
 .download-page .VPDocFooter {
-  display: none;
+  width: 100%;
+  max-width: 1000px;
+  margin: 64px auto 0;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.showcase-page .VPDocFooter {
+  width: 100%;
+  max-width: 1400px;
+  margin: 64px auto 0;
+  padding: 0 3rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .showcase-page .VPDocFooter {
+    padding: 0 1rem;
+  }
 }
 
 .download-page .download-card {
@@ -669,7 +642,11 @@ img video {
 /* Responsive */
 @media (max-width: 768px) {
   .download-page .vp-doc {
-    padding: 1.5rem 1rem;
+    padding: 0 1rem 1.5rem;
+  }
+
+  .download-page .VPDocFooter {
+    padding: 0 1rem;
   }
 
   .download-page .download-cards {
@@ -804,5 +781,10 @@ img video {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .download-page .slider-track {
+    animation: none !important;
+    transform: none !important;
   }
 }
