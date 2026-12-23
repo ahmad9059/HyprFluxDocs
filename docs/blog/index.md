@@ -9,8 +9,8 @@ hero:
   tagline: Release notes and dated stories from the HyprFlux project.
   actions:
     - theme: brand
-      text: Read v1.5.0 Release
-      link: /blog/release-v1.5.0.md
+      text: Read v2.0.0 Release
+      link: /blog/release-v2.0.0.md
     - theme: alt
       text: Install HyprFlux
       link: /general/installation.md
@@ -19,10 +19,19 @@ hero:
 Release notes and stories describe HyprFlux at their publication dates, and older posts are marked as archived. For maintained guidance, use [Getting Started](/general/quickstart) and the [configuration reference](/hyprland/).
 
 <div class="grid grid-cols-1 gap-6 mt-8">
+  <a href="/blog/release-v2.0.0" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
+    <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-2">
+      <span class="text-sm text-[var(--vp-c-text-3)] whitespace-nowrap">@DATE@</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)] whitespace-nowrap">Current release</span>
+    </div>
+    <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">HyprFlux ISO v2.0.0 Release</div>
+    <p class="text-[var(--vp-c-text-2)] mb-5">Offline installation in about a minute, graphics drivers for NVIDIA, AMD, and Intel, and a new installer.</p>
+    <span class="inline-flex items-center text-[var(--vp-c-brand-1)] hover:text-[var(--vp-c-brand-2)] transition-colors">Read release note</span>
+  </a>
   <a href="/blog/release-v1.5.0" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-2">
       <span class="text-sm text-[var(--vp-c-text-3)] whitespace-nowrap">September 9, 2026</span>
-      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)] whitespace-nowrap">Current release</span>
+      <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)] whitespace-nowrap">Archived release</span>
     </div>
     <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">HyprFlux ISO v1.5.0 Release</div>
     <p class="text-[var(--vp-c-text-2)] mb-5">Lua-based Hyprland configuration, unified installation sources, hardware-aware setup, AWWW wallpapers, and reliability improvements.</p>

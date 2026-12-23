@@ -28,7 +28,7 @@ export const softwareSchema = {
     url: "https://github.com/ahmad9059"
   },
   downloadUrl: `${canonicalOrigin}/general/download`,
-  softwareVersion: "1.5.0"
+  softwareVersion: "2.0.0"
 };
 
 export const orgSchema = {

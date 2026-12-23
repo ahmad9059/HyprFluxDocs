@@ -110,10 +110,11 @@ mind when you edit the matching pages.
 | File | Requirement |
 |---|---|
 | `general/installation.md` | contains `https://www.hyprflux.dev/install` |
-| `general/download.md` | contains `HyprFlux/releases/latest` |
+| `general/download.md` | contains `HyprFlux-ISO/releases/latest` |
 | `hyprland/index.md` | contains `hyprland.lua` |
 | `features/wallpapers.md` | contains `AWWW` |
 | `blog/release-v1.5.0.md` | contains `releases/tag/v1.5.0` |
+| `blog/release-v2.0.0.md` | contains `releases/tag/v2.0.0` |
 | `blog/release-of-hyprflux.md` | contains `Archived release note` |
 | `blog/inside-the-hyprflux-desktop.md` | contains `Archived article` |
 | `blog/what-is-coming-next.md` | contains `Archived roadmap` |

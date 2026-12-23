@@ -8,7 +8,7 @@ description: The first stable release of HyprFlux ISO for Arch Linux, with a bra
 _Published: March 19, 2026_
 
 ::: info Archived release note
-This page preserves the v1.0.0 announcement. For current installation behavior, use the [ISO guide](/general/iso-installation) and the [canonical release channel](https://github.com/ahmad9059/HyprFlux/releases/latest).
+This page preserves the v1.0.0 announcement. For current installation behavior, use the [ISO guide](/general/iso-installation) and the [canonical release channel](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest).
 :::
 
 <p align="center">
@@ -67,4 +67,4 @@ This release establishes the initial ISO, installer, and CI pipeline. Additional
 
 ## Download
 
-Current images are available from the [canonical HyprFlux releases](https://github.com/ahmad9059/HyprFlux/releases/latest).
+Current images are available from the [canonical HyprFlux releases](https://github.com/ahmad9059/HyprFlux-ISO/releases/latest).
