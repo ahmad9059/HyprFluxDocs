@@ -24,7 +24,7 @@ The installer refuses a disk that is too small. Leave room for applications and 
 
 ## Download and verify
 
-Download the ISO from the [download page](/general/download). It explains how to join the parts from GitHub, and how to verify the checksum. Continue only when the check reports `OK`.
+Download the ISO from the [download page](/general/download). It explains how to verify the checksum. Continue only when the check reports `OK`.
 
 ## Create the bootable USB
 

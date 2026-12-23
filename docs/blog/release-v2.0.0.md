@@ -45,22 +45,19 @@ This release was tested in virtual machines. The NVIDIA and AMD drivers install 
 
 ## Download and verify
 
-GitHub limits release files to 2 GiB, so the ISO has three parts there. These commands download, join, and verify it on Linux:
+Download the ISO and its `.sha256` file from the [download page](/general/download), then verify them from the same directory:
 
 ```bash
-curl -fL "https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part[1-3]" -o "@ISO@.part#1"
-curl -fLO https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.sha256
-cat @ISO@.part? > @ISO@
 sha256sum -c @ISO@.sha256
 ```
 
-The SHA-256 digest of the joined ISO is:
+The SHA-256 digest of the ISO is:
 
 ```text
 @SHA@
 ```
 
-The [download page](/general/download) has a single-file mirror and the steps for Windows. Continue with the [ISO installation guide](/general/iso-installation).
+Continue with the [ISO installation guide](/general/iso-installation).
 
 ## Important upgrade notes
 

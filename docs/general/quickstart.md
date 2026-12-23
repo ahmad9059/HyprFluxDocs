@@ -28,16 +28,13 @@ For the full requirements, see the [complete ISO installation guide](/general/is
 
 ## Step 1: Download and verify the ISO
 
-The ISO is split into three parts on GitHub. These commands download, join, and verify it:
+Download the ISO and its `.sha256` file from the [download page](/general/download). Put both files in the same folder, then verify the ISO:
 
 ```bash
-curl -fL "https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part[1-3]" -o "@ISO@.part#1"
-curl -fLO https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.sha256
-cat @ISO@.part? > @ISO@
 sha256sum -c @ISO@.sha256
 ```
 
-Wait for the last command to print `OK` before you continue. If it does not, download the ISO again. The [download page](/general/download) has a single-file mirror and the steps for Windows.
+Wait for the command to print `OK` before you continue. If it does not, download the ISO again.
 
 ## Step 2: Write the ISO to a USB drive
 

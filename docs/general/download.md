@@ -78,10 +78,10 @@ aside: false
   <div class="download-card">
     <span class="download-card-label">v2.0.0</span>
     <h3>Direct download</h3>
-    <p>The ISO in three parts, straight from GitHub</p>
-    <a href="https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part1" class="download-btn">Part 1</a>
-    <a href="https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part2" class="download-btn">Part 2</a>
-    <a href="https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part3" class="download-btn">Part 3</a>
+    <p>The complete ISO, 4.7 GB</p>
+    <a href="https://downloads.sourceforge.net/project/hyprflux/v2.0.0/@ISO@" class="download-btn">
+      Download ISO
+    </a>
   </div>
 
   <div class="download-card">
@@ -96,9 +96,9 @@ aside: false
   <div class="download-card">
     <span class="download-card-label">Mirror</span>
     <h3>SourceForge</h3>
-    <p>The complete ISO as a single file</p>
-    <a href="https://sourceforge.net/projects/hyprflux/files/latest/download" target="_blank" rel="noreferrer" class="download-btn">
-      Download ISO
+    <p>All versions and checksums</p>
+    <a href="https://sourceforge.net/projects/hyprflux/files/" target="_blank" rel="noreferrer" class="download-btn">
+      Open mirror
     </a>
   </div>
 </div>
@@ -106,27 +106,6 @@ aside: false
 ::: tip Offline installer
 The ISO is about 4.7 GB and contains the complete system. You do not need an internet connection to install HyprFlux.
 :::
-
-## Join the parts
-
-GitHub limits release files to 2 GiB, so the ISO is split there. Skip this section if you downloaded the single file from SourceForge.
-
-On Linux, these commands download, join, and verify the ISO:
-
-```bash
-curl -fL "https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.part[1-3]" -o "@ISO@.part#1"
-curl -fLO https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.sha256
-cat @ISO@.part? > @ISO@
-sha256sum -c @ISO@.sha256
-```
-
-On Windows, download the three parts, then join them in Command Prompt:
-
-```bat
-copy /b @ISO@.part1+@ISO@.part2+@ISO@.part3 @ISO@
-```
-
-You need all three parts. A single part does not boot.
 
 ## Verify the checksum
 
@@ -145,6 +124,20 @@ Continue only when the command reports `OK`. On Windows, run `certutil -hashfile
 ## Installing on existing Arch instead?
 
 You do not need the ISO. Follow the [existing Arch installation guide](/general/installation) to run the full HyprFlux provisioner on an installed Arch Linux system.
+
+## Downloading from GitHub
+
+GitHub does not accept files over 2 GiB, so the ISO is split into three files there. If you use GitHub instead of the direct download, download all three and join them:
+
+```bash
+cat @ISO@.part? > @ISO@
+```
+
+On Windows, use Command Prompt:
+
+```bat
+copy /b @ISO@.part1+@ISO@.part2+@ISO@.part3 @ISO@
+```
 
 ## Next step
 
