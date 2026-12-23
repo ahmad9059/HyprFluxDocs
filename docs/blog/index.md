@@ -21,7 +21,7 @@ Release notes and stories describe HyprFlux at their publication dates, and olde
 <div class="grid grid-cols-1 gap-6 mt-8">
   <a href="/blog/release-v2.0.0" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">
     <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 mb-2">
-      <span class="text-sm text-[var(--vp-c-text-3)] whitespace-nowrap">@DATE@</span>
+      <span class="text-sm text-[var(--vp-c-text-3)] whitespace-nowrap">December 23, 2026</span>
       <span class="text-xs uppercase tracking-[0.2em] text-[var(--vp-c-brand-1)] whitespace-nowrap">Current release</span>
     </div>
     <div class="text-2xl font-semibold text-[var(--vp-c-text-1)] mb-3">HyprFlux ISO v2.0.0 Release</div>

@@ -79,7 +79,7 @@ aside: false
     <span class="download-card-label">v2.0.0</span>
     <h3>Direct download</h3>
     <p>The complete ISO, 4.7 GB</p>
-    <a href="https://downloads.sourceforge.net/project/hyprflux/v2.0.0/@ISO@" class="download-btn">
+    <a href="https://downloads.sourceforge.net/project/hyprflux/v2.0.0/hyprflux-2026.12.22-x86_64.iso" class="download-btn">
       Download ISO
     </a>
   </div>
@@ -109,16 +109,16 @@ The ISO is about 4.7 GB and contains the complete system. You do not need an int
 
 ## Verify the checksum
 
-Put the ISO and its [`.sha256` file](https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/@ISO@.sha256) in the same directory, and run:
+Put the ISO and its [`.sha256` file](https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/hyprflux-2026.12.22-x86_64.iso.sha256) in the same directory, and run:
 
 ```bash
-sha256sum -c @ISO@.sha256
+sha256sum -c hyprflux-2026.12.22-x86_64.iso.sha256
 ```
 
-Continue only when the command reports `OK`. On Windows, run `certutil -hashfile @ISO@ SHA256` and compare the result with this value:
+Continue only when the command reports `OK`. On Windows, run `certutil -hashfile hyprflux-2026.12.22-x86_64.iso SHA256` and compare the result with this value:
 
 ```text
-@SHA@
+4f7c8f735ee211a0155670624baf205e2183c376a79a835de5aeffe0dee0ed27
 ```
 
 ## Installing on existing Arch instead?
@@ -130,13 +130,13 @@ You do not need the ISO. Follow the [existing Arch installation guide](/general/
 GitHub does not accept files over 2 GiB, so the ISO is split into three files there. If you use GitHub instead of the direct download, download all three and join them:
 
 ```bash
-cat @ISO@.part? > @ISO@
+cat hyprflux-2026.12.22-x86_64.iso.part? > hyprflux-2026.12.22-x86_64.iso
 ```
 
 On Windows, use Command Prompt:
 
 ```bat
-copy /b @ISO@.part1+@ISO@.part2+@ISO@.part3 @ISO@
+copy /b hyprflux-2026.12.22-x86_64.iso.part1+hyprflux-2026.12.22-x86_64.iso.part2+hyprflux-2026.12.22-x86_64.iso.part3 hyprflux-2026.12.22-x86_64.iso
 ```
 
 ## Next step

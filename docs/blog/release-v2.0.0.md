@@ -5,7 +5,7 @@ description: HyprFlux ISO v2.0.0 installs a complete desktop offline in about a 
 
 # HyprFlux ISO v2.0.0
 
-_Published: @DATE@_
+_Published: December 23, 2026_
 
 HyprFlux ISO v2.0.0 installs completely offline, in about a minute. The ISO holds the finished system, and the installer copies it to your disk instead of downloading and installing every package.
 
@@ -48,13 +48,13 @@ This release was tested in virtual machines. The NVIDIA and AMD drivers install 
 Download the ISO and its `.sha256` file from the [download page](/general/download), then verify them from the same directory:
 
 ```bash
-sha256sum -c @ISO@.sha256
+sha256sum -c hyprflux-2026.12.22-x86_64.iso.sha256
 ```
 
 The SHA-256 digest of the ISO is:
 
 ```text
-@SHA@
+4f7c8f735ee211a0155670624baf205e2183c376a79a835de5aeffe0dee0ed27
 ```
 
 Continue with the [ISO installation guide](/general/iso-installation).
