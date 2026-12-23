@@ -125,20 +125,6 @@ Continue only when the command reports `OK`. On Windows, run `certutil -hashfile
 
 You do not need the ISO. Follow the [existing Arch installation guide](/general/installation) to run the full HyprFlux provisioner on an installed Arch Linux system.
 
-## Downloading from GitHub
-
-GitHub does not accept files over 2 GiB, so the ISO is split into three files there. If you use GitHub instead of the direct download, download all three and join them:
-
-```bash
-cat hyprflux-2026.12.22-x86_64.iso.part? > hyprflux-2026.12.22-x86_64.iso
-```
-
-On Windows, use Command Prompt:
-
-```bat
-copy /b hyprflux-2026.12.22-x86_64.iso.part1+hyprflux-2026.12.22-x86_64.iso.part2+hyprflux-2026.12.22-x86_64.iso.part3 hyprflux-2026.12.22-x86_64.iso
-```
-
 ## Next step
 
 - New to HyprFlux? Follow the [guided tutorial](/general/quickstart) for a full first-time walkthrough.
