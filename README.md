@@ -70,6 +70,6 @@ The canonical configuration source in HyprFlux is the `.config/` tree. `base-dot
 ## Release checklist
 
 - Update the documented release version and the pinned source revision together.
-- Verify the `HyprFlux/releases/latest` page, its release assets, and the checksum instructions.
+- Verify the `HyprFlux-ISO/releases/latest` page, its release assets, and the checksum instructions.
 - Review the download mirrors, homepage copy, structured data, and `docs/public/llms.txt`.
 - Confirm canonical URLs use `https://www.hyprflux.dev`, then run `pnpm docs:check`.

@@ -17,6 +17,7 @@ const expectedRoutes = [
   "blog/index.md",
   "blog/inside-the-hyprflux-desktop.md",
   "blog/release-v1.5.0.md",
+  "blog/release-v2.0.0.md",
   "blog/release-of-hyprflux.md",
   "blog/what-is-coming-next.md",
   "complete/arch.md",
@@ -72,10 +73,11 @@ for (const asset of ["fav.webp", "favicon.ico", "logo.webp"]) {
 
 const contentRules = [
   ["general/installation.md", /https:\/\/www\.hyprflux\.dev\/install/, "current install endpoint"],
-  ["general/download.md", /HyprFlux\/releases\/latest/, "canonical release channel"],
+  ["general/download.md", /HyprFlux-ISO\/releases\/latest/, "canonical release channel"],
   ["hyprland/index.md", /hyprland\.lua/, "Lua compositor entrypoint"],
   ["features/wallpapers.md", /AWWW/, "current wallpaper engine"],
   ["blog/release-v1.5.0.md", /releases\/tag\/v1\.5\.0/, "official v1.5.0 release link"],
+  ["blog/release-v2.0.0.md", /releases\/tag\/v2\.0\.0/, "official v2.0.0 release link"],
   ["blog/release-of-hyprflux.md", /Archived release note/, "archive notice"],
   ["blog/inside-the-hyprflux-desktop.md", /Archived article/, "archive notice"],
   ["blog/what-is-coming-next.md", /Archived roadmap/, "archive notice"],

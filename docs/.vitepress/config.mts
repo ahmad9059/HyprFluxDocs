@@ -259,6 +259,10 @@ export default defineConfig({
         items: [
           { text: sidebarLabel("newspaper", "Overview"), link: "/blog/" },
           {
+            text: sidebarLabel("tag", "HyprFlux v2.0.0 Release"),
+            link: "/blog/release-v2.0.0.md",
+          },
+          {
             text: sidebarLabel("tag", "HyprFlux v1.5.0 Release"),
             link: "/blog/release-v1.5.0.md",
           },

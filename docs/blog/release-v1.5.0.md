@@ -7,6 +7,8 @@ description: HyprFlux ISO v1.5.0 introduces Lua-based Hyprland configuration, un
 
 _Published: September 9, 2026_
 
+This page preserves the v1.5.0 announcement. The current version is [v2.0.0](/blog/release-v2.0.0).
+
 HyprFlux ISO v1.5.0 is a production-focused release spanning the desktop, installer, live ISO, boot experience, hardware setup, and project tooling. It provides branded UEFI and legacy BIOS boot paths and completes HyprFlux desktop provisioning before the first reboot.
 
 [View the official v1.5.0 release and assets](https://github.com/ahmad9059/HyprFlux/releases/tag/v1.5.0).
