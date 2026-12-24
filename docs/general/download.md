@@ -91,7 +91,7 @@ onMounted(async () => {
 
 <div class="download-cards">
   <div class="download-card">
-    <span class="download-card-label">v2.0.0</span>
+    <span class="download-card-label">{{ latest?.version ?? "v2.0.0" }}</span>
     <h3>Direct download</h3>
     <p>The complete ISO<span v-if="latest">, {{ (latest.size / 1e9).toFixed(1) }} GB</span></p>
     <a href="https://www.hyprflux.dev/download/latest" target="_self" class="download-btn">
