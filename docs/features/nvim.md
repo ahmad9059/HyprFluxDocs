@@ -7,7 +7,7 @@ description: The Neovim configuration HyprFlux installs, including mappings, plu
 
 HyprFlux installs Neovim, then replaces `~/.config/nvim` with the current head of the external [`ahmad9059/nvim`](https://github.com/ahmad9059/nvim) repository. Editor behavior belongs to that repository, not to the HyprFlux configuration tree.
 
-The details below were checked against HyprFlux `88d7f95` and Neovim configuration `d11951c`. HyprFlux does not pin the external revision, so the configuration installed at a later date can differ.
+The details below were checked against HyprFlux `09fe246` and Neovim configuration `d11951c`. HyprFlux does not pin the external revision, so the configuration installed at a later date can differ.
 
 ## How it is installed
 

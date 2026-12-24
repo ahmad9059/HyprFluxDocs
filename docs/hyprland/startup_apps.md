@@ -7,7 +7,7 @@ description: The HyprFlux module that starts session applications when Hyprland 
 
 Path: `~/.config/hypr/UserConfigs/startup-apps.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/startup-apps.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/UserConfigs/startup-apps.lua).
 
 This module registers the applications that start when the compositor session begins. It replaces the old `exec-once` entries with a `hyprland.start` callback.
 

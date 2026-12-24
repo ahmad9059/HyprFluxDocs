@@ -7,7 +7,7 @@ description: The Hyprland Qt/QML application style file and its current typo.
 
 Path: `~/.config/hypr/application-style.conf`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/application-style.conf).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/application-style.conf).
 
 This small native configuration belongs to `hyprland-qt-support`. It controls the QML style used by Hyprland ecosystem Qt applications, not the appearance of every Qt6 application on the desktop. Hyprtoolkit applications, such as `hyprpolkitagent`, are not Qt applications and read `~/.config/hypr/hyprtoolkit.conf` instead.
 

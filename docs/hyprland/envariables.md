@@ -7,7 +7,7 @@ description: The HyprFlux module that sets the compositor session environment.
 
 Path: `~/.config/hypr/UserConfigs/env-variables.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/env-variables.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/UserConfigs/env-variables.lua).
 
 This module configures the compositor session environment with `hl.env`. It must load before every other `hl.*` call in `hyprland.lua`.
 

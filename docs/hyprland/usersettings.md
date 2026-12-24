@@ -7,7 +7,7 @@ description: The HyprFlux module that sets layout, input, compositor, rendering,
 
 Path: `~/.config/hypr/UserConfigs/user-settings.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/user-settings.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/UserConfigs/user-settings.lua).
 
 This module sets layout, input, gesture tuning, compositor behavior, XWayland, rendering, cursor, and debug options through one nested `hl.config` table.
 

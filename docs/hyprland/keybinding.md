@@ -7,7 +7,7 @@ description: How the HyprFlux base binding layer is written, and how to add bind
 
 Path: `~/.config/hypr/configs/keybinds.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/configs/keybinds.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/configs/keybinds.lua).
 
 This is the HyprFlux base binding layer. It defines compositor controls, media and system keys, screenshots, focus and window movement, workspaces, and mouse actions. The user-facing lookup lives in the [keybinding table](/keybindings/hyprland).
 
