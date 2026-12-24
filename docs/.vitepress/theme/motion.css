@@ -1,33 +1,20 @@
 /**
- * Motion. Pages change like HyprFlux workspaces: the content slides, and the
- * navigation stays in place. --hf-wind is the "wind" curve from the desktop's
- * user-animations.lua.
+ * Motion. Keep it quiet: short fades, no overshoot, no decoration.
+ * The navigation stays still and only the page content changes.
  */
-:root {
-  --hf-wind: cubic-bezier(0.05, 0.9, 0.1, 1.05);
-  --hf-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --hf-slide: 100%;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* Page changes */
-  ::view-transition {
+  /* Page changes: the old page fades out, then the new page fades in */
+  html.hf-route::view-transition {
     background: var(--vp-c-bg);
     pointer-events: none;
   }
 
-  html.hf-route::view-transition-old(root),
-  html.hf-route::view-transition-new(root) {
-    animation: hf-page-out 0.45s cubic-bezier(0.35, 0.75, 0.15, 1) both;
-    mix-blend-mode: normal;
+  html.hf-route::view-transition-old(root) {
+    animation: hf-fade-in 0.09s ease-in reverse both;
   }
 
   html.hf-route::view-transition-new(root) {
-    animation-name: hf-page-in;
-  }
-
-  html[data-hf-direction="back"] {
-    --hf-slide: -100%;
+    animation: hf-page-in 0.22s ease-out 0.07s both;
   }
 
   @media (min-width: 960px) {
@@ -38,162 +25,34 @@
     html.hf-route .VPSidebar {
       view-transition-name: hf-sidebar;
     }
-
-    html.hf-route .VPSidebarItem.level-1.is-active > .item > .indicator {
-      view-transition-name: hf-marker;
-    }
   }
 
-  html::view-transition-group(hf-marker) {
-    animation-duration: 0.45s;
-    animation-timing-function: var(--hf-wind);
+  /* The sidebar appears or leaves together with the content */
+  html.hf-route::view-transition-new(hf-sidebar):only-child {
+    animation: hf-fade-in 0.22s ease-out 0.07s both;
   }
 
-  html::view-transition-new(hf-marker):only-child {
-    animation: hf-fade-in 0.2s ease-out 0.35s both;
-  }
-
-  html::view-transition-new(hf-sidebar):only-child {
-    animation: hf-sidebar-in 0.45s var(--hf-out) both;
-  }
-
-  html::view-transition-old(hf-sidebar):only-child {
-    animation: hf-sidebar-in 0.3s var(--hf-out) reverse both;
+  html.hf-route::view-transition-old(hf-sidebar):only-child {
+    animation: hf-fade-in 0.09s ease-in reverse both;
   }
 
   html.hf-route-fallback .VPContent {
-    animation: hf-rise 0.45s var(--hf-out) backwards;
-  }
-
-  /* Theme switch: motion.ts draws the growing circle */
-  html.hf-theme::view-transition-old(root),
-  html.hf-theme::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-
-  html.hf-theme *,
-  html.hf-theme *::before,
-  html.hf-theme *::after {
-    transition: none !important;
+    animation: hf-page-in 0.22s ease-out backwards;
   }
 
   /* First load */
   #app {
-    animation: hf-fade-in 0.35s ease-out backwards;
-  }
-
-  /* Landing page: one opening sequence */
-  .VPHero .name,
-  .VPHero .text,
-  .VPHero .tagline,
-  .VPHero .action,
-  .VPHomeFeatures .item {
-    animation: hf-rise 0.6s var(--hf-out) backwards;
-  }
-
-  .VPHero .text { animation-delay: 0.07s; }
-  .VPHero .tagline { animation-delay: 0.14s; }
-  .VPHero .action { animation-delay: 0.2s; }
-  .VPHero .action:nth-child(2) { animation-delay: 0.25s; }
-  .VPHero .action:nth-child(3) { animation-delay: 0.3s; }
-  .VPHero .action:nth-child(4) { animation-delay: 0.35s; }
-  .VPHomeFeatures .item { animation-delay: 0.38s; }
-  .VPHomeFeatures .item:nth-child(2) { animation-delay: 0.44s; }
-  .VPHomeFeatures .item:nth-child(3) { animation-delay: 0.5s; }
-  .VPHomeFeatures .item:nth-child(4) { animation-delay: 0.56s; }
-
-  .VPHero .image-src {
-    animation: hf-window-open 0.7s var(--hf-wind) 0.1s backwards;
-    translate: calc(var(--hf-x, 0) * 22px) calc(var(--hf-y, 0) * 22px);
-    transition: translate 0.5s var(--hf-out);
-  }
-
-  .VPHero .image-bg {
-    animation: hf-fade-in 1.2s ease-out 0.2s backwards;
-    translate: calc(var(--hf-x, 0) * -36px) calc(var(--hf-y, 0) * -36px);
-    transition: translate 0.9s var(--hf-out);
-  }
-
-  /* Cards further down the page appear as they scroll into view */
-  @supports (animation-timeline: view()) {
-    .showcase-page .showcase-card,
-    .blog-home .VPContent a.block {
-      animation: hf-rise linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-
-  /* Buttons and cards answer a press */
-  html .Layout .VPButton.VPButton,
-  .download-page .download-btn,
-  .install-btn,
-  .install-btn-outline,
-  .pager-link.pager-link,
-  .showcase-page .showcase-card,
-  .blog-home .VPContent a.block {
-    transition:
-      scale 0.3s var(--hf-wind),
-      transform 0.2s ease,
-      color 0.25s,
-      border-color 0.25s,
-      background-color 0.25s,
-      box-shadow 0.25s;
-  }
-
-  html .Layout .VPButton.VPButton:active,
-  .download-page .download-btn:active,
-  .install-btn:active,
-  .install-btn-outline:active {
-    scale: 0.95;
-    transition-duration: 0.08s;
-  }
-
-  .pager-link.pager-link:active,
-  .showcase-page .showcase-card:active,
-  .blog-home .VPContent a.block:active {
-    scale: 0.985;
-    transition-duration: 0.08s;
-  }
-
-  /* Previous and next point where the page will go */
-  .pager-link.pager-link .title {
-    transition: translate 0.3s var(--hf-wind), color 0.25s;
-  }
-
-  .pager-link.prev:hover .title { translate: -5px 0; }
-  .pager-link.next:hover .title { translate: 5px 0; }
-
-  /* Copied code */
-  .vp-doc [class*="language-"] > button.copy {
-    transition: border-color 0.25s, background-color 0.25s, opacity 0.25s, scale 0.3s var(--hf-wind);
-  }
-
-  .vp-doc [class*="language-"] > button.copy:active {
-    scale: 0.88;
-  }
-
-  .vp-doc [class*="language-"] > button.copy.copied {
-    animation: hf-confirm 0.35s var(--hf-out);
+    animation: hf-fade-in 0.25s ease-out backwards;
   }
 
   /* Search */
-  .VPLocalSearchBox .backdrop {
-    animation: hf-fade-in 0.2s ease-out;
-  }
-
-  .VPLocalSearchBox .shell {
-    animation: hf-window-open 0.32s var(--hf-wind);
+  .VPLocalSearchBox {
+    animation: hf-fade-in 0.15s ease-out;
   }
 
   /* Links inside a page */
   html.hf-smooth-scroll {
     scroll-behavior: smooth;
-  }
-
-  .vp-doc .hf-arrived {
-    animation: hf-arrived 1.4s ease-out;
   }
 
   /* Slow page load. The delay hides it when the page is ready at once. */
@@ -205,7 +64,7 @@
     height: 2px;
     background: var(--vp-c-brand-3);
     transform-origin: left;
-    animation: hf-loading 6s var(--hf-out) 0.15s both;
+    animation: hf-loading 6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   }
 
   /* Sidebar groups */
@@ -218,9 +77,9 @@
       height: auto;
       overflow-y: clip;
       transition:
-        height 0.32s var(--hf-out),
-        opacity 0.22s ease-out,
-        display 0.32s allow-discrete;
+        height 0.2s ease-out,
+        opacity 0.15s ease-out,
+        display 0.2s allow-discrete;
     }
 
     .VPSidebarItem.collapsible.collapsed > .items {
@@ -241,47 +100,15 @@
   }
 }
 
-/* The marker beside the current page */
-.VPSidebar .VPSidebarItem.level-1.is-active > .item > .indicator {
-  background-color: var(--vp-c-brand-1);
-}
-
 @keyframes hf-fade-in {
   from { opacity: 0; }
 }
 
 @keyframes hf-page-in {
-  from { transform: translateX(var(--hf-slide)); }
-}
-
-@keyframes hf-page-out {
-  to { transform: translateX(calc(var(--hf-slide) * -1)); }
-}
-
-@keyframes hf-sidebar-in {
-  from { transform: translateX(-100%); }
-}
-
-@keyframes hf-rise {
   from {
     opacity: 0;
-    translate: 0 18px;
+    transform: translateY(6px);
   }
-}
-
-@keyframes hf-window-open {
-  from {
-    opacity: 0;
-    scale: 0.86;
-  }
-}
-
-@keyframes hf-confirm {
-  40% { scale: 1.14; }
-}
-
-@keyframes hf-arrived {
-  0%, 35% { color: var(--vp-c-brand-1); }
 }
 
 @keyframes hf-loading {

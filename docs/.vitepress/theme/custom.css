@@ -239,7 +239,6 @@ img video {
 }
 
 .showcase-page .showcase-card:hover {
-  transform: translateY(-2px);
   border-color: var(--hf-border-brand-strong);
 }
 
@@ -503,7 +502,6 @@ img video {
 }
 
 .download-page .download-card:hover {
-  transform: translateY(-4px);
   border-color: var(--hf-border-brand-hover);
 }
 
@@ -548,7 +546,6 @@ img video {
 }
 
 .download-page .download-btn:hover {
-  transform: scale(1.02);
   box-shadow: var(--hf-shadow-brand);
 }
 
@@ -743,7 +740,6 @@ img video {
 }
 
 .install-btn:hover {
-  transform: translateY(-2px);
   box-shadow: var(--hf-shadow-brand-sm);
 }
 
