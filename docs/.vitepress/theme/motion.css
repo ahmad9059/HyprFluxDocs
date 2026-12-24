@@ -40,11 +40,6 @@
     animation: hf-page-in 0.22s ease-out backwards;
   }
 
-  /* First load */
-  #app {
-    animation: hf-fade-in 0.25s ease-out backwards;
-  }
-
   /* Search */
   .VPLocalSearchBox {
     animation: hf-fade-in 0.15s ease-out;

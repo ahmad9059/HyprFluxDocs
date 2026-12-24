@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DesktopHero from "./DesktopHero.vue";
+import HomeHero from "./HomeHero.vue";
 import InstallerTour from "./InstallerTour.vue";
 import KeyboardMap from "./KeyboardMap.vue";
 import ScreenGallery from "./ScreenGallery.vue";
@@ -33,7 +33,7 @@ async function copy() {
 
 <template>
   <main class="landing">
-    <DesktopHero :iso="iso" />
+    <HomeHero :iso="iso" />
 
     <div class="inner">
     <section id="about-hyprflux" class="split">
@@ -144,12 +144,12 @@ async function copy() {
   --lp-accent: #41d1ff;
 }
 
-/* The site menu is the desktop panel while the hero is behind it. */
-.VPNavBar.home .container { max-width: none; }
+/* Light text in the site menu while the hero wallpaper is behind it. */
 
 @media (min-width: 60rem) {
   .VPNavBar.home.top {
-    --vp-nav-home-bg-color: rgb(11 11 18 / 0.9);
+    --vp-nav-home-bg-color: transparent;
+    background: linear-gradient(rgb(10 9 28 / 0.7), transparent);
     --vp-c-text-1: #fff;
     --vp-c-text-2: #cdd6f4;
     --vp-c-text-3: #a6adc8;
@@ -165,7 +165,8 @@ async function copy() {
 
 @media (max-width: 59.99rem) {
   .VPNavBar.home:not(.screen-open) {
-    --vp-nav-home-bg-color: rgb(11 11 18 / 0.9);
+    --vp-nav-home-bg-color: transparent;
+    background: linear-gradient(rgb(10 9 28 / 0.7), transparent);
     --vp-c-text-1: #fff;
     --vp-c-text-2: #cdd6f4;
     --vp-c-text-3: #a6adc8;
@@ -177,13 +178,6 @@ async function copy() {
     --vp-c-brand-1: #41d1ff;
     color: #cdd6f4;
   }
-
-  .VPNavBar.home:not(.screen-open)::before { background-color: rgb(11 11 18 / 0.9); }
-}
-
-.VPNavBar.home.top:not(.screen-open)::before {
-  inset: 8px 10px 6px;
-  border-radius: 14px;
 }
 
 /* The landing page ends right above the footer. */
