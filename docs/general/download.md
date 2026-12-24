@@ -93,7 +93,7 @@ onMounted(async () => {
   <div class="download-card">
     <span class="download-card-label">v2.0.0</span>
     <h3>Direct download</h3>
-    <p>The complete ISO, 4.7 GB</p>
+    <p>The complete ISO<span v-if="latest">, {{ (latest.size / 1e9).toFixed(1) }} GB</span></p>
     <a href="https://www.hyprflux.dev/download/latest" target="_self" class="download-btn">
       Download ISO
     </a>
@@ -119,7 +119,7 @@ onMounted(async () => {
 </div>
 
 ::: tip Offline installer
-The ISO is about 4.7 GB and contains the complete system. You do not need an internet connection to install HyprFlux. It is rebuilt about every 10 days with current Arch Linux packages, so the date in the file name changes while the version stays the same.
+The ISO contains the complete system. You do not need an internet connection to install HyprFlux. It is rebuilt after changes to HyprFlux and about every 10 days with current Arch Linux packages, so the date in the file name changes while the version stays the same.
 :::
 
 ## Verify the checksum

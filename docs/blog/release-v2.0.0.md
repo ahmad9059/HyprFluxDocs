@@ -59,4 +59,4 @@ Continue with the [ISO installation guide](/general/iso-installation).
 
 - The ISO performs a new installation. It does not upgrade an existing v1.5.0 system.
 - Automatic partitioning erases the entire selected disk.
-- The ISO is about 4.7 GB because it contains every package. Use a USB drive of 8 GB or more.
+- The ISO contains every package. Use a USB drive of 8 GB or more.
