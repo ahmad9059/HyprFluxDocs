@@ -31,7 +31,7 @@ For the full requirements, see the [complete ISO installation guide](/general/is
 Download the ISO and its `.sha256` file from the [download page](/general/download). Put both files in the same folder, then verify the ISO:
 
 ```bash
-sha256sum -c hyprflux-2026.12.22-x86_64.iso.sha256
+sha256sum -c hyprflux-*.iso.sha256
 ```
 
 Wait for the command to print `OK` before you continue. If it does not, download the ISO again.

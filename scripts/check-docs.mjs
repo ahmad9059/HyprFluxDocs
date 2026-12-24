@@ -88,7 +88,7 @@ for (const [file, pattern, description] of contentRules) {
   if (!pattern.test(content)) errors.push(`${file} is missing its ${description}`);
 }
 
-const isoLink = /https:\/\/www\.hyprflux\.dev\/v\S+?\.iso(?!\.)/;
+const isoLink = /https:\/\/www\.hyprflux\.dev\/download\/latest(?![.\w])/;
 const [homeIso, downloadIso] = await Promise.all(
   ["index.md", "general/download.md"].map(async (file) => (await readFile(path.join(docs, file), "utf8")).match(isoLink)?.[0]),
 );

@@ -8,6 +8,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/download/latest", "destination": "/api/download" },
+    { "source": "/download/latest.sha256", "destination": "/api/download?type=sha256" },
+    { "source": "/download/latest.json", "destination": "/api/download?type=json" },
     { "source": "/install", "destination": "/api/install" },
     { "source": "/personal", "destination": "/api/personal" },
     { "source": "/testing", "destination": "/api/testing" }

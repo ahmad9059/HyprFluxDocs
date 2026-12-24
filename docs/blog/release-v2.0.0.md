@@ -48,14 +48,10 @@ This release was tested in virtual machines. The NVIDIA and AMD drivers install 
 Download the ISO and its `.sha256` file from the [download page](/general/download), then verify them from the same directory:
 
 ```bash
-sha256sum -c hyprflux-2026.12.22-x86_64.iso.sha256
+sha256sum -c hyprflux-*.iso.sha256
 ```
 
-The SHA-256 digest of the ISO is:
-
-```text
-4f7c8f735ee211a0155670624baf205e2183c376a79a835de5aeffe0dee0ed27
-```
+The ISO is rebuilt about every 10 days with current Arch Linux packages. The download page shows the file name and SHA-256 digest of the current one.
 
 Continue with the [ISO installation guide](/general/iso-installation).
 

@@ -6,6 +6,21 @@ sidebar: false
 aside: false
 ---
 
+<script setup>
+import { onMounted, ref } from "vue";
+
+const latest = ref();
+
+onMounted(async () => {
+  try {
+    const response = await fetch("/download/latest.json");
+    if (response.ok) latest.value = await response.json();
+  } catch {
+    // The checksum file below works without this.
+  }
+});
+</script>
+
 <div class="download-hero">
   <h1>Download HyprFlux</h1>
   <p class="download-subtitle">Download the bootable ISO for a new installation, or use the installer guide for an existing Arch system.</p>
@@ -79,7 +94,7 @@ aside: false
     <span class="download-card-label">v2.0.0</span>
     <h3>Direct download</h3>
     <p>The complete ISO, 4.7 GB</p>
-    <a href="https://www.hyprflux.dev/v2.0.0/hyprflux-2026.12.22-x86_64.iso" target="_self" class="download-btn">
+    <a href="https://www.hyprflux.dev/download/latest" target="_self" class="download-btn">
       Download ISO
     </a>
   </div>
@@ -104,22 +119,23 @@ aside: false
 </div>
 
 ::: tip Offline installer
-The ISO is about 4.7 GB and contains the complete system. You do not need an internet connection to install HyprFlux.
+The ISO is about 4.7 GB and contains the complete system. You do not need an internet connection to install HyprFlux. It is rebuilt about every 10 days with current Arch Linux packages, so the date in the file name changes while the version stays the same.
 :::
 
 ## Verify the checksum
 
-Put the ISO and its [`.sha256` file](https://github.com/ahmad9059/HyprFlux-ISO/releases/download/v2.0.0/hyprflux-2026.12.22-x86_64.iso.sha256) in the same directory, and run:
+Put the ISO and its <a href="https://www.hyprflux.dev/download/latest.sha256" target="_self"><code>.sha256</code> file</a> in the same directory, and run:
 
 ```bash
-sha256sum -c hyprflux-2026.12.22-x86_64.iso.sha256
+sha256sum -c hyprflux-*.iso.sha256
 ```
 
-Continue only when the command reports `OK`. On Windows, run `certutil -hashfile hyprflux-2026.12.22-x86_64.iso SHA256` and compare the result with this value:
+Continue only when the command reports `OK`. On Windows, run `certutil -hashfile <file name>.iso SHA256` and compare the result with the value in the `.sha256` file.
 
-```text
-4f7c8f735ee211a0155670624baf205e2183c376a79a835de5aeffe0dee0ed27
-```
+<div v-if="latest">
+  <p>Current ISO: <code>{{ latest.file }}</code></p>
+  <p>SHA-256: <code style="overflow-wrap: anywhere">{{ latest.sha256 }}</code></p>
+</div>
 
 ## Installing on existing Arch instead?
 
