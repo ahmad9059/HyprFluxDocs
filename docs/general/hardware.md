@@ -7,7 +7,7 @@ description: How HyprFlux detects GPU, monitor, laptop, input, audio, and Blueto
 
 HyprFlux detects hardware during installation and during a rerun of its modules. Detection always falls back to a safe default instead of stopping the whole install. The ISO and the existing-Arch installer share the detection module, but they install graphics drivers and configure displays differently.
 
-This page describes behavior at HyprFlux source revision [`09fe246`](https://github.com/ahmad9059/HyprFlux/tree/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3).
+This page describes behavior at HyprFlux source revision [`ccf2315`](https://github.com/ahmad9059/HyprFlux/tree/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3).
 
 ## Ownership matrix
 
