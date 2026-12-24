@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DesktopDemo from "./DesktopDemo.vue";
+import DesktopHero from "./DesktopHero.vue";
 import InstallerTour from "./InstallerTour.vue";
 import KeyboardMap from "./KeyboardMap.vue";
+import ScreenGallery from "./ScreenGallery.vue";
 
 defineProps<{ iso: string }>();
 
@@ -32,22 +33,9 @@ async function copy() {
 
 <template>
   <main class="landing">
-    <header class="hero">
-      <h1>The Hyprland desktop, already set up</h1>
-      <div>
-        <p>
-          HyprFlux is an Arch Linux distribution with a complete, themed Hyprland desktop. The ISO holds the
-          finished system, so it installs quickly and without an internet connection.
-        </p>
-        <div class="actions">
-          <a class="button primary" :href="iso" target="_self">Download ISO</a>
-          <a class="button" href="/general/quickstart">Quick start</a>
-        </div>
-      </div>
-    </header>
+    <DesktopHero :iso="iso" />
 
-    <DesktopDemo />
-
+    <div class="inner">
     <section id="about-hyprflux" class="split">
       <div>
         <h2>A whole desktop, not just a window manager</h2>
@@ -79,39 +67,11 @@ async function copy() {
       <InstallerTour />
     </section>
 
-    <section>
-      <div class="intro">
-        <h2>The same look from login to lock screen</h2>
-        <p>The boot screen, login, desktop, menus, and lock screen share one theme.</p>
-      </div>
-      <div class="gallery">
-        <figure class="large">
-          <picture>
-            <source
-              type="image/avif"
-              srcset="/home/wallpapers-700.avif 700w, /home/wallpapers-1300.avif 1300w"
-              sizes="(min-width: 768px) 60vw, 94vw"
-            />
-            <img src="/home/wallpapers-700.avif" alt="Wallpaper picker with a grid of previews" width="1300" height="843" loading="lazy" decoding="async" />
-          </picture>
-          <figcaption>Wallpaper picker</figcaption>
-        </figure>
-        <figure class="tall">
-          <img src="/home/notifications.avif" alt="Notification panel with media controls" width="344" height="620" loading="lazy" decoding="async" />
-          <figcaption>Notifications</figcaption>
-        </figure>
-        <figure>
-          <img src="/home/login-1100.avif" alt="Login screen" width="1100" height="685" loading="lazy" decoding="async" />
-          <figcaption>Login</figcaption>
-        </figure>
-        <figure>
-          <img src="/home/lock-1100.avif" alt="Lock screen with a large clock" width="1100" height="619" loading="lazy" decoding="async" />
-          <figcaption>Lock screen</figcaption>
-        </figure>
-      </div>
-      <p class="more"><a href="/general/showcase">See all screenshots and the video</a></p>
-    </section>
+    </div>
 
+    <ScreenGallery />
+
+    <div class="inner">
     <section class="split keys">
       <div>
         <h2>Hold Super and press a key</h2>
@@ -151,6 +111,7 @@ async function copy() {
         <a href="/blog/">read the release notes</a>, or <a href="/general/support">get help</a>.
       </p>
     </section>
+    </div>
   </main>
 </template>
 
@@ -169,6 +130,9 @@ async function copy() {
   --lp-raised: var(--vp-c-bg-soft);
   --lp-accent: #04719b;
 
+}
+
+.landing .inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -178,6 +142,48 @@ async function copy() {
   --lp-line: #2a2b3d;
   --lp-raised: #1c1d2b;
   --lp-accent: #41d1ff;
+}
+
+/* The site menu is the desktop panel while the hero is behind it. */
+.VPNavBar.home .container { max-width: none; }
+
+@media (min-width: 60rem) {
+  .VPNavBar.home.top {
+    --vp-nav-home-bg-color: rgb(11 11 18 / 0.9);
+    --vp-c-text-1: #fff;
+    --vp-c-text-2: #cdd6f4;
+    --vp-c-text-3: #a6adc8;
+    --vp-c-bg: #11111b;
+    --vp-c-bg-elv: #181825;
+    --vp-c-bg-alt: #1c1d2b;
+    --vp-c-bg-soft: #1c1d2b;
+    --vp-c-divider: #33354a;
+    --vp-c-brand-1: #41d1ff;
+    color: #cdd6f4;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .VPNavBar.home:not(.screen-open) {
+    --vp-nav-home-bg-color: rgb(11 11 18 / 0.9);
+    --vp-c-text-1: #fff;
+    --vp-c-text-2: #cdd6f4;
+    --vp-c-text-3: #a6adc8;
+    --vp-c-bg: #11111b;
+    --vp-c-bg-elv: #181825;
+    --vp-c-bg-alt: #1c1d2b;
+    --vp-c-bg-soft: #1c1d2b;
+    --vp-c-divider: #33354a;
+    --vp-c-brand-1: #41d1ff;
+    color: #cdd6f4;
+  }
+
+  .VPNavBar.home:not(.screen-open)::before { background-color: rgb(11 11 18 / 0.9); }
+}
+
+.VPNavBar.home.top:not(.screen-open)::before {
+  inset: 8px 10px 6px;
+  border-radius: 14px;
 }
 
 /* The landing page ends right above the footer. */
@@ -199,7 +205,6 @@ async function copy() {
 </style>
 
 <style scoped>
-h1,
 h2 {
   color: var(--vp-c-text-1);
   font-family: "Chakra Petch", var(--vp-font-family-base);
@@ -208,8 +213,6 @@ h2 {
   text-wrap: balance;
 }
 
-/* Sized so that the first line always fits "The Hyprland desktop,". */
-h1 { font-size: min(4.85vw, 3.8rem); line-height: 1.05; }
 h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; }
 h3 { color: var(--vp-c-text-1); font-size: 20px; font-weight: 600; }
 
@@ -218,14 +221,6 @@ p {
   color: var(--vp-c-text-2);
   font-size: 17px;
   line-height: 1.65;
-}
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 24px 56px;
-  align-items: end;
-  padding: 56px 0 40px;
 }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -248,8 +243,7 @@ p {
 .button.primary { border-color: transparent; background: #1fb6ea; color: #06121a; }
 .button.primary:hover { background: #55cdf6; }
 
-section[id],
-section:not([aria-label]) { margin-top: clamp(88px, 11vw, 144px); scroll-margin-top: 24px; }
+section { margin-top: clamp(88px, 11vw, 144px); scroll-margin-top: 24px; }
 
 .split {
   display: grid;
@@ -277,32 +271,6 @@ section:not([aria-label]) { margin-top: clamp(88px, 11vw, 144px); scroll-margin-
 .intro { margin-bottom: 36px; }
 .intro p { margin-top: 14px; }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.gallery figure { grid-column: span 6; }
-.gallery .large { grid-column: span 9; }
-.gallery .tall { grid-column: span 3; }
-
-.gallery picture { display: contents; }
-
-.gallery img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  object-fit: cover;
-}
-
-.gallery .large img,
-.gallery .tall img { height: clamp(300px, 41vw, 500px); aspect-ratio: auto; }
-.gallery .tall img { object-position: top; }
-
-figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: 14px; }
-
 .more a,
 .project a {
   color: var(--lp-accent);
@@ -310,8 +278,6 @@ figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: 14px; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
-.gallery + .more { margin-top: 24px; }
 
 .paths {
   display: grid;
@@ -343,20 +309,12 @@ a:focus-visible,
 button:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 3px; }
 
 @media (max-width: 959px) {
-  .hero,
   .split { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: min(8.4vw, 3.8rem); }
 }
 
 @media (max-width: 767px) {
-  .landing { padding: 0 16px; }
-  .hero { padding: 32px 0 28px; }
+  .landing .inner { padding: 0 16px; }
   p { font-size: 16px; }
-  .gallery { gap: 16px 12px; }
-  .gallery .large { grid-column: 1 / -1; }
-  .gallery .large img { height: auto; }
-  .gallery .tall { grid-column: 1 / -1; }
-  .gallery .tall img { height: 340px; object-fit: contain; background: #0c0c14; }
   .paths { grid-template-columns: minmax(0, 1fr); }
   .path { padding: 24px 20px; }
   .path + .path { border-top: 1px solid var(--lp-line); border-left: 0; }
