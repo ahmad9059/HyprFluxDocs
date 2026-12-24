@@ -7,7 +7,7 @@ description: The HyprFlux compositor entrypoint, its load order, and how to vali
 
 Path: `~/.config/hypr/hyprland.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3/.config/hypr/hyprland.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/hyprland.lua).
 
 `hyprland.lua` is the only supported compositor entrypoint for Hyprland 0.55 and newer in HyprFlux. Its job is orchestration: it loads modules in dependency order and registers the initial-boot callback.
 

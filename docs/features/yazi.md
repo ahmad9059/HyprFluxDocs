@@ -49,7 +49,7 @@ The repository's `.config/yazi/` directory is canonical, and `base-dots/config/y
 | `gc` | Go to config |
 | `gd` | Go to Downloads |
 
-Review the complete [`keymap.toml`](https://github.com/ahmad9059/HyprFlux/blob/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3/.config/yazi/keymap.toml) before you replace existing mappings.
+Review the complete [`keymap.toml`](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/yazi/keymap.toml) before you replace existing mappings.
 
 ## Launching Yazi
 
