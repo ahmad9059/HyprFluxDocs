@@ -212,6 +212,8 @@
 
 /* Light theme: warm cream palette */
 :root:not(.dark) {
+  /* Dark enough for link text on the cream background (WCAG AA). */
+  --vp-c-brand-1: #04719b;
   --vp-c-white: #fffdf8;
   --vp-c-black: #2f2b24;
 

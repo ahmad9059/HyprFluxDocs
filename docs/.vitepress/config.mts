@@ -20,8 +20,6 @@ export default defineConfig({
   titleTemplate: ":title | HyprFlux",
   description: "HyprFlux is an Arch Linux desktop platform built around Hyprland. Install it from the bootable ISO or provision it on an existing Arch system.",
   head: [
-    ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
-    ["link", { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" }],
     ["meta", { name: "theme-color", content: "#0395cc" }],
     ["meta", { name: "mobile-web-app-capable", content: "yes" }],
     ["meta", { name: "apple-mobile-web-app-capable", content: "yes" }],

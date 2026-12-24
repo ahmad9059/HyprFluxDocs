@@ -213,7 +213,7 @@ The `archinstall` script shows a menu. Configure each option. The labels match `
 
 ## Next Steps
 
-Your minimal Arch Linux system is ready.
+Your base Arch Linux system is ready.
 
 ::: info Continue the HyprFlux installation
 Go to the [existing Arch installation guide](/general/installation).

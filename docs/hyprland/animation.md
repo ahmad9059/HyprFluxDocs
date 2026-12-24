@@ -53,7 +53,7 @@ The preset headers still mention `hyprctl config full-reload`. The current selec
 
 ## Disable animations
 
-The minimal Lua form is:
+The shortest Lua form is:
 
 ```lua
 hl.config({ animations = { enabled = false } })

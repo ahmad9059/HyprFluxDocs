@@ -50,7 +50,7 @@ The configuration selects:
 - Tokyo Night colors
 - transparent editor surfaces
 - a custom dashboard
-- minimal rounded statusline styling
+- compact, rounded statusline styling
 - borderless Telescope
 - relative line numbers
 - rounded borders for floating windows.

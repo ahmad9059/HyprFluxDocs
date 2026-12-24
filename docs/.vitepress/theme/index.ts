@@ -1,6 +1,7 @@
 // https://vitepress.dev/guide/custom-theme
 import type { Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
+// The site uses system fonts, so the bundled Inter files are left out.
+import DefaultTheme from "vitepress/theme-without-fonts";
 import "@catppuccin/vitepress/theme/mocha/blue.css";
 import "virtual:group-icons.css";
 import "./style.css";
