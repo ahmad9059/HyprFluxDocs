@@ -88,6 +88,12 @@ for (const [file, pattern, description] of contentRules) {
   if (!pattern.test(content)) errors.push(`${file} is missing its ${description}`);
 }
 
+const isoLink = /https:\/\/downloads\.sourceforge\.net\/\S+?\.iso(?!\.)/;
+const [homeIso, downloadIso] = await Promise.all(
+  ["index.md", "general/download.md"].map(async (file) => (await readFile(path.join(docs, file), "utf8")).match(isoLink)?.[0]),
+);
+if (!homeIso || homeIso !== downloadIso) errors.push("index.md and general/download.md must link to the same ISO");
+
 const canonicalFiles = [
   "docs/.vitepress/config.mts",
   "docs/.vitepress/theme/structured-data.ts",
