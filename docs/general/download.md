@@ -145,4 +145,4 @@ You do not need the ISO. Follow the [existing Arch installation guide](/general/
 
 - New to HyprFlux? Follow the [guided tutorial](/general/quickstart) for a full first-time walkthrough.
 - Done this before? Go straight to the [complete ISO installation guide](/general/iso-installation).
-- Need help? Visit [GitHub Issues](https://github.com/ahmad9059/HyprFlux/issues).
+- Need help? Visit the [support page](/general/support).

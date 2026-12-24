@@ -47,3 +47,13 @@ features:
     title: Fast
     details: A responsive Hyprland desktop configured for everyday work.
 ---
+
+## About HyprFlux
+
+HyprFlux is a Linux distribution based on Arch Linux, with a complete desktop built around the [Hyprland](https://hyprland.org/) compositor. The ISO installs offline, in about a minute in virtual machines on an SSD.
+
+**Who it is for:** people who want a tiling Wayland desktop that is ready to use, and developers who work in the terminal. You do not need Arch or Hyprland experience to install it.
+
+**Why it exists:** a Hyprland desktop normally takes many separate packages and configuration files. HyprFlux installs and themes them as one system, from the boot screen to the terminal. You can still change every configuration file.
+
+HyprFlux is free and open source. Read the [release notes](/blog/), browse the [source code](https://github.com/ahmad9059/HyprFlux), or [get help](/general/support).

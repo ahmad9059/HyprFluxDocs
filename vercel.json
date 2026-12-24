@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/download", "destination": "/general/download", "permanent": false },
+    { "source": "/support", "destination": "/general/support", "permanent": false },
     {
       "source": "/:version(v\\d+\\.\\d+\\.\\d+)/:file(hyprflux-.+)",
       "destination": "https://dl.hyprflux.dev/:version/:file",

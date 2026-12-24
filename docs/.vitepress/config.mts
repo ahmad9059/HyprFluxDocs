@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import { writeFeed } from "./feed";
 import {
   groupIconMdPlugin,
   groupIconVitePlugin,
@@ -38,6 +39,7 @@ export default defineConfig({
     ["meta", { name: "twitter:image", content: `${canonicalOrigin}/logo.webp` }],
     ["link", { rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
     ["link", { rel: "apple-touch-icon", href: "/favicon.ico" }],
+    ["link", { rel: "alternate", type: "application/rss+xml", title: "HyprFlux Notes", href: "/feed.xml" }],
   ],
   transformPageData(pageData) {
     const route = pageData.relativePath
@@ -99,6 +101,7 @@ export default defineConfig({
   sitemap: {
     hostname: canonicalOrigin,
   },
+  buildEnd: ({ outDir }) => writeFeed(outDir, canonicalOrigin),
   cleanUrls: true,
   // Internal planning records are kept in the repo but are not published.
   srcExclude: ["plans/**"],
@@ -112,6 +115,11 @@ export default defineConfig({
       { text: "Home", link: "/" },
       { text: "Docs", link: "/general/quickstart" },
       { text: "Notes", link: "/blog/" },
+      {
+        text: "Support",
+        link: "/general/support",
+        activeMatch: "^/general/support",
+      },
       {
         text: "Download",
         link: "/general/download",
@@ -159,6 +167,7 @@ export default defineConfig({
         items: [
           { text: sidebarLabel("cpu", "Hardware and Generated State"), link: "/general/hardware.md" },
           { text: sidebarLabel("life-buoy", "Troubleshooting"), link: "/general/troubleshooting.md" },
+          { text: sidebarLabel("messages-square", "Support"), link: "/general/support.md" },
         ],
       },
       {

@@ -19,7 +19,7 @@ The endpoint streams the current `install.sh` from the main repository. The scri
 
 ## Documentation layout
 
-- `general/` - quick start tutorial, download, ISO installation, existing-Arch installation, hardware, troubleshooting.
+- `general/` - quick start tutorial, download, ISO installation, existing-Arch installation, hardware, troubleshooting, support.
 - `complete/` - preparing an Arch base before running the HyprFlux provisioner.
 - `keybindings/` - Hyprland, Neovim, and tmux shortcuts.
 - `features/` - per-component guides for Hyprland, Waybar, Rofi, SwayNC, Wlogout, Hyprlock, Kitty, Qt theming, Yazi, Neovim, Cava, and wallpapers.
@@ -28,11 +28,20 @@ The endpoint streams the current `install.sh` from the main repository. The scri
 ## Repository layout
 
 - `docs/` - VitePress content, assets, and site config (`docs/.vitepress/config.mts`).
+- `docs/.vitepress/feed.ts` - writes the RSS feed (`/feed.xml`) from the posts in `docs/blog/`. Each post needs a `_Published: <date>_` line.
 - `api/install.js` - public installer proxy for the latest `install.sh` on GitHub.
 - `api/testing.js` - proxy for the `personal/install.sh` branch.
 - `api/personal.js` - password- and token-protected endpoint (`PERSONAL_PASSWORD`, `GITHUB_TOKEN`).
 - `vercel.json` - route rewrites for `/install`, `/personal`, and `/testing`.
 - `scripts/check-docs.mjs` - route, asset, content, and source-drift checks.
+
+## Shared site images
+
+- `docs/public/logo.webp` - Open Graph, Twitter, and structured-data image.
+- `docs/public/favicon.ico` - browser, navigation, and Apple touch icon.
+- `docs/public/fav.webp` - homepage hero image.
+
+If one of these paths changes, update `docs/.vitepress/config.mts`, `docs/.vitepress/theme/structured-data.ts`, and the service-worker cache policy together.
 
 ## Work on the docs locally
 

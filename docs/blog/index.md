@@ -16,7 +16,7 @@ hero:
       link: /general/installation.md
 ---
 
-Release notes and stories describe HyprFlux at their publication dates, and older posts are marked as archived. For maintained guidance, use [Getting Started](/general/quickstart) and the [configuration reference](/hyprland/).
+Release notes and stories describe HyprFlux at their publication dates, and older posts are marked as archived. For maintained guidance, use [Getting Started](/general/quickstart) and the [configuration reference](/hyprland/). To follow new posts, use the <a href="/feed.xml" target="_self">RSS feed</a>.
 
 <div class="grid grid-cols-1 gap-6 mt-8">
   <a href="/blog/release-v2.0.0" class="block border border-[var(--vp-c-divider)] rounded-2xl p-6 bg-[var(--vp-c-bg-soft)] shadow-lg hover:border-[var(--vp-c-brand-1)] transition-colors no-underline" style="text-decoration: none;">

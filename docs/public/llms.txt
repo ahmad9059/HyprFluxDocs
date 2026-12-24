@@ -48,5 +48,8 @@ Pages under https://www.hyprflux.dev/blog/ are dated archive records. Use the cu
 ## Sitemap And Support
 
 - Sitemap: https://www.hyprflux.dev/sitemap.xml
+- Support: https://www.hyprflux.dev/general/support
+- Questions: https://github.com/ahmad9059/HyprFlux/discussions
 - Issues: https://github.com/ahmad9059/HyprFlux/issues
+- RSS feed: https://www.hyprflux.dev/feed.xml
 - License: MIT

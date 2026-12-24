@@ -40,6 +40,7 @@ const expectedRoutes = [
   "general/iso-installation.md",
   "general/quickstart.md",
   "general/showcase.md",
+  "general/support.md",
   "general/troubleshooting.md",
   "hyprland/01-userdefaults.md",
   "hyprland/animation.md",
