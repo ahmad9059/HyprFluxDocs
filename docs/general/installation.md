@@ -18,8 +18,9 @@ HyprFlux makes system-wide changes to packages, services, the login manager, the
 - Arch Linux on an x86_64 system.
 - A non-root user with `sudo` access.
 - An active internet connection.
-- At least 4 GB of RAM and 10 GB of free storage.
-- `curl`, `git`, and `sudo`.
+- At least 4 GB of RAM and 25 GB of free storage.
+- `curl` and `sudo`. The one-line script installs Git when it is missing.
+- No `pulseaudio` package. HyprFlux uses PipeWire, and the installer stops if PulseAudio is installed.
 
 The installer performs a full `pacman -Syu`. Resolve any existing package or keyring problems before you continue.
 
@@ -56,10 +57,10 @@ bash install.sh
 
 ## What happens
 
-1. **Bootstrap.** The one-line script installs Git if needed, clones HyprFlux to `~/HyprFlux`, or fast-forwards an existing checkout.
+1. **Bootstrap.** The one-line script initializes a missing pacman keyring, installs Git if needed, clones HyprFlux to `~/HyprFlux`, or fast-forwards an existing checkout.
 2. **Privilege setup.** The installer validates sudo once and keeps the credential active while it runs.
 3. **System preparation.** It initializes the Arch keyring and performs a full system update, ensuring Git and Vim are installed.
-4. **Base desktop.** The merged base installer provisions the Hyprland package set, PipeWire, fonts, SDDM, Bluetooth, Thunar, XDG portals, Zsh, and hardware-dependent actions. Yay is bootstrapped automatically when no supported AUR helper is present.
+4. **Base desktop.** The installer adds the Chaotic-AUR repository to `/etc/pacman.conf`. The merged base installer provisions the Hyprland package set, PipeWire, fonts, SDDM, Bluetooth, Thunar, XDG portals, Zsh, and hardware-dependent actions. Yay is bootstrapped automatically when no supported AUR helper is present.
 5. **HyprFlux modules.** `dotsSetup.sh` runs the numbered modules in order. They cover backup, configuration deployment, Neovim, themes, Waybar, SDDM, GTK, boot theming, tmux, Zsh, wallpapers, web apps, cursor, monitors, and hardware detection.
 6. **Reboot handoff.** Outside ISO mode, the installer asks whether to reboot. Pressing Enter alone selects No, so you can inspect the logs first.
 
@@ -96,7 +97,7 @@ Useful locations:
 
 ## If installation reports a failure
 
-Do not assume the final reboot prompt means every module succeeded. Inspect the retained logs first:
+The installer continues after most failed steps and marks them with `[WARN]` or `[ERROR]`. Do not assume the final reboot prompt means every module succeeded. Inspect the retained logs first:
 
 ```bash
 less "$HOME/HyprFlux/logs/install.log"
@@ -114,6 +115,7 @@ The [troubleshooting guide](/general/troubleshooting) covers installation, confi
 |---|---|---|
 | Installs the Arch base system | Yes | No |
 | Can partition a target disk | Yes | No |
+| Needs an internet connection | No | Yes |
 | Provisions the complete HyprFlux desktop | Yes | Yes |
 | Intended for an existing Arch system | No | Yes |
 | Replaces managed user configuration | On the new system | On the existing system |

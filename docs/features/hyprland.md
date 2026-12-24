@@ -5,14 +5,14 @@ description: Hyprland's role in the HyprFlux desktop, what the Lua configuration
 
 # Hyprland in HyprFlux
 
-Hyprland is the Wayland compositor at the center of the HyprFlux desktop. HyprFlux 1.5 uses Hyprland 0.55 or newer and configures it entirely through Lua. The old `hyprland.conf` entrypoint and sourced Hyprlang fragments are no longer supported.
+Hyprland is the Wayland compositor at the center of the HyprFlux desktop. HyprFlux uses Hyprland 0.55 or newer and configures it entirely through Lua. The old `hyprland.conf` entrypoint and sourced Hyprlang fragments are no longer supported.
 
 ## What HyprFlux adds
 
 Stock Hyprland gives you a compositor and a configuration language. HyprFlux organizes that configuration in a particular way:
 
 - a modular entrypoint that splits settings by concern instead of one large file
-- separate base and personal binding layers, so an update does not quietly overwrite your shortcuts
+- separate base and personal binding layers, so your shortcuts stay apart from the defaults
 - generated Lua output for monitors and workspaces, so display tools manage that state instead of you
 - a static shared color palette used across the desktop
 - Hyprlock and Hypridle wired in for locking and idle behavior.
@@ -29,7 +29,7 @@ hl.config({ general = { layout = "dwindle" } })
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(defaults.term))
 ```
 
-The difference is more than cosmetic. Lua is a real language, so a module can compute values instead of only declaring them. The clearest example is the numbered workspace bindings: a `for` loop generates all ten, instead of thirty near-identical copied lines (see [Generate Repeated Bindings](/hyprland/keybinding#generate-repeated-bindings)). A Hyprlang file could only contain the expanded result.
+The difference is more than cosmetic. Lua is a real language, so a module can compute values instead of only declaring them. The clearest example is the numbered workspace bindings: a `for` loop generates all thirty, instead of thirty near-identical copied lines (see [Generate Repeated Bindings](/hyprland/keybinding#generate-repeated-bindings)). A Hyprlang file could only contain the expanded result.
 
 Each kind of declaration, such as `hl.env`, `hl.config`, `hl.bind`, and `hl.window_rule`, is documented on the reference page for the owning file.
 
@@ -53,4 +53,4 @@ After any change, validate before you reload. The [entrypoint reference](/hyprla
 - [Hyprland configuration](https://wiki.hypr.land/Configuring/Start/)
 - [Hyprland Lua configuration](https://wiki.hypr.land/Configuring/Lua/)
 - [Hyprland dispatchers](https://wiki.hypr.land/Configuring/Dispatchers/)
-- [HyprFlux source, `.config/hypr`](https://github.com/ahmad9059/HyprFlux/tree/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr)
+- [HyprFlux source, `.config/hypr`](https://github.com/ahmad9059/HyprFlux/tree/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr)

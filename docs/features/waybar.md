@@ -11,19 +11,30 @@ Waybar is the main HyprFlux panel. HyprFlux ships one active horizontal layout, 
 
 ```text
 ~/.config/waybar/
-|- config                # active layout and module placement
+|- config                # entrypoint that selects a layout preset
+|- configs/HyprFlux-Default-Laptop  # active layout and module placement
 |- style.css             # imports the default stylesheet
 |- Modules               # standard Waybar modules
 |- ModulesCustom         # HyprFlux commands and launchers
 |- ModulesGroups         # expandable drawers
 |- ModulesWorkspaces     # workspace display variants
-|- ModulesVertical       # definitions not loaded by default
-|- UserModules           # empty extension point
+|- ModulesVertical       # optional vertical variants, not in the layout
+|- UserModules           # personal module overrides, empty by default
 |- hyprflux-colors.css   # generated static palette
 `- style/HyprFlux-Default.css
 ```
 
-The active `config` includes the standard, workspace, custom, group, and user module banks. It does not include `ModulesVertical`, and the desktop and laptop layout files are currently identical.
+The `config` file only includes the `HyprFlux-Default-Laptop` preset, which is the single shipped layout. The preset loads `UserModules` first, then the shared module banks.
+
+The first definition of a setting wins. To change a module, add your values to `UserModules`:
+
+```json
+{
+  "clock": { "format": "{:%H:%M}" }
+}
+```
+
+To change module placement, set `modules-left`, `modules-center`, or `modules-right` in `config`. Each list replaces the whole list from the preset.
 
 The repository's `.config/waybar/` directory is canonical. `base-dots/config/waybar/` is a parity mirror, not a second deployment source.
 
@@ -35,7 +46,7 @@ The repository's `.config/waybar/` directory is canonical. `base-dots/config/way
 | Center | window-rewrite workspaces, clock, weather, idle inhibitor |
 | Right | application, notification, tray, terminal, updater, laptop, hardware, audio, and status groups |
 
-The expandable groups are defined in `ModulesGroups`:
+The groups are defined in `ModulesGroups`. All of them except Laptop expand when you hover over them:
 
 | Group | Contents |
 |---|---|
@@ -44,9 +55,9 @@ The expandable groups are defined in `ModulesGroups`:
 | Laptop | Backlight and battery |
 | Hardware | Temperature, CPU, power profile, memory, disk |
 | Audio | Output volume and microphone |
-| Status | Wlogout, lock, Caps Lock, keyboard layout |
+| Status | Wlogout, lock, keyboard layout |
 
-`ModulesWorkspaces` contains several display variants, but the active layout uses `hyprland/workspaces#rw`. Its clicks and scroll actions use Hyprland Lua dispatchers, so switching to another variant can change those semantics.
+`ModulesWorkspaces` contains several display variants, but the active layout uses `hyprland/workspaces#rw`. It uses Waybar's native click handling and disables scrolling. Most other variants change the workspace when you scroll.
 
 ## Colors and styling
 
@@ -64,16 +75,19 @@ Do not hand-edit `hyprflux-colors.css` in a source contribution. CI verifies the
 
 | Control | Action |
 |---|---|
-| Rofi button | Closes an existing Rofi instance, or opens `drun`, run, file-browser, and window modes |
+| Rofi button | Left click opens `drun`, run, file-browser, and window modes. Middle-click opens the wallpaper selector |
 | Wallpaper button | Middle-click opens the selector. Images use AWWW and videos use mpvpaper |
 | Terminal button | Resolves the terminal from `user-defaults.lua` and opens Kitty by default |
 | SwayNC button | Left click toggles the panel. Right click toggles do-not-disturb |
-| Player | Previous and play/pause on the mouse buttons. The wheel adjusts volume |
-| Hardware controls | Open tools such as `btop`, `nvtop`, or `gnome-system-monitor` |
-| Power control | Opens the adaptive Wlogout launcher |
+| System updater | Shows the number of official repository updates, without AUR updates. Left click starts the system update. Right click refreshes the count |
+| HyprFlux updater | Checks for a newer HyprFlux version and shows a notification. It changes no files |
+| Player | Left click selects the previous track, middle-click plays or pauses, and right click selects the next track. The wheel adjusts volume |
+| Hardware controls | Right click on temperature opens `nvtop`. Right click on CPU or memory opens `btop` |
+| Audio controls | Left click mutes, right click opens `pavucontrol`, and the wheel adjusts volume |
+| Power control | Left click opens the adaptive Wlogout launcher. Right click changes the blur |
 | Lock control | Calls the HyprFlux lock bridge |
 
-The exact commands live in `ModulesCustom` and `ModulesGroups`.
+The exact commands live in `Modules` and `ModulesCustom`.
 
 ## Reload and troubleshoot
 
@@ -95,10 +109,6 @@ Run Waybar in a terminal to see module errors:
 ```bash
 waybar -l debug
 ```
-
-::: warning Current source limitations
-The shipped tooltip describes the wallpaper click incorrectly. The updater's visibility guard treats zero as visible, and the inactive vertical power group references an undefined module. The selected horizontal layout stays usable. These are defects in the HyprFlux source, not something you can fix through the configuration files.
-:::
 
 ## Related pages
 

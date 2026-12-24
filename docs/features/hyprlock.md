@@ -43,7 +43,7 @@ Automatic display power-off and automatic suspend listeners are commented out in
 
 ## Manual locking
 
-The normal shortcut is `CTRL+ALT+L`. Wlogout Lock, SwayNC Lock, and Waybar's normal lock control use the same chain:
+The normal shortcut is `CTRL+ALT+L`. Wlogout Lock, SwayNC Lock, and Waybar's lock button use the same chain:
 
 ```text
 LockScreen.sh -> loginctl lock-session -> Hypridle lock_cmd -> Hyprlock
@@ -53,9 +53,9 @@ The lock command is guarded by `pidof hyprlock || hyprlock`, so repeated events 
 
 ## When Hypridle is disabled
 
-The Waybar idle control can stop Hypridle. This disables the idle timers and also removes HyprFlux's configured consumer for `loginctl lock-session`. As a result, the usual shortcut and the UI lock buttons can request a session lock without starting Hyprlock.
+`Hypridle.sh toggle` stops the Hypridle user service. The optional `custom/hypridle` Waybar module runs the same command, but the default layout does not include it. Stopping Hypridle disables the idle timers and also removes HyprFlux's configured consumer for `loginctl lock-session`. As a result, the usual shortcut and the UI lock buttons can request a session lock without starting Hyprlock.
 
-Use the Waybar idle control's direct-lock action, or run:
+To lock the screen directly, run:
 
 ```bash
 hyprlock
@@ -64,8 +64,10 @@ hyprlock
 Restart mediation with:
 
 ```bash
-hypridle
+systemctl --user start hypridle.service
 ```
+
+The eye icon in the default Waybar layout is a separate idle inhibitor. It pauses the idle timers while it is active, but Hypridle keeps running and manual locking still works.
 
 ## Safe customization
 

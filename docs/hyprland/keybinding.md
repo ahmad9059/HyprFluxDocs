@@ -7,7 +7,7 @@ description: How the HyprFlux base binding layer is written, and how to add bind
 
 Path: `~/.config/hypr/configs/keybinds.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/configs/keybinds.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/configs/keybinds.lua).
 
 This is the HyprFlux base binding layer. It defines compositor controls, media and system keys, screenshots, focus and window movement, workspaces, and mouse actions. The user-facing lookup lives in the [keybinding table](/keybindings/hyprland).
 
@@ -45,7 +45,8 @@ Callbacks support state-aware behavior without spawning a shell process:
 ```lua
 local function layoutMsgIf(layout, message)
     return function()
-        if hl.get_active_workspace().tiled_layout == layout then
+        local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+        if workspace and workspace.tiled_layout == layout then
             hl.dispatch(hl.dsp.layout(message))
         end
     end
@@ -82,7 +83,7 @@ end
 
 ## Load order and conflicts
 
-Base bindings load before user and laptop bindings. A matching later bind does not replace an earlier one, so multiple actions can fire in registration order. The shipped source contains cross-layer collisions, including `SUPER+K` and `SUPER+O`.
+Base bindings load before user and laptop bindings. A matching later bind does not replace an earlier one, so multiple actions can fire in registration order. The shipped layers contain no duplicate combinations.
 
 Add personal application bindings in [`user-keybinds.lua`](/hyprland/userkeybindings). Check the current registrations with:
 

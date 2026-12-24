@@ -7,7 +7,7 @@ description: The HyprFlux module that centralizes default application choices.
 
 Path: `~/.config/hypr/UserConfigs/user-defaults.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/user-defaults.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/user-defaults.lua).
 
 This module centralizes application choices and returns them as a Lua table. It replaces the old global variables from `01-UserDefaults.conf`.
 
@@ -26,12 +26,12 @@ return defaults
 
 | Field | Purpose |
 |---|---|
-| `edit` | Preferred editor, using `$EDITOR` when set |
+| `edit` | Declared editor default, using `$EDITOR` when set |
 | `term` | Terminal command used by user bindings |
 | `files` | File-manager command used by user bindings |
 | `search_engine` | Search URL template reserved by the configuration |
 
-`search_engine` currently has no active consumer in the shipped `.config` tree. Treat it as a declared default, not as proof that a search binding uses it.
+`edit` and `search_engine` have no active consumer in the shipped `.config` tree. Quick Settings opens files with `$EDITOR` from the session environment, or with `nvim` when it is unset. To change that editor, set `EDITOR` instead of the `edit` field.
 
 ## Import the module
 
@@ -54,12 +54,14 @@ Use command names that can be run directly:
 local defaults = {
     edit = "nvim",
     term = "foot",
-    files = "yazi",
+    files = "foot -e yazi",
     search_engine = "https://duckduckgo.com/?q={}",
 }
 ```
 
-The HyprFlux Quick Settings script parses some fields with text tools. Keep the simple `name = "value"` layout and avoid embedding shell pipelines or commands with complex quoting unless you also update that consumer.
+Quick Settings and the Waybar launchers read `term` and `files` as text and do not run the Lua file. Keep the simple `name = "value"` layout with a literal string, and do not use shell pipelines.
+
+The dropdown terminal supports Kitty, Foot, Ghostty, and Alacritty. The Waybar buttons for `btop`, `nvtop`, and `nmtui` support the same terminals and `footclient`. Another value of `term` works for `SUPER+RETURN` but not for those tools.
 
 Validate after editing:
 

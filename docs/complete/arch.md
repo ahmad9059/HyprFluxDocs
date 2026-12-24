@@ -5,7 +5,7 @@ This guide walks you through installing Arch Linux using the `archinstall` scrip
 ## Prerequisites
 
 - A computer with UEFI firmware
-- At least 2GB RAM and 20GB storage
+- At least 4 GB of RAM and 25 GB of storage
 - Stable internet connection
 - USB drive (4GB minimum)
 
@@ -130,7 +130,7 @@ archinstall
 
 ## Step 6: Configure Installation
 
-The `archinstall` script will present a menu. Configure each option:
+The `archinstall` script shows a menu. Configure each option. The labels match `archinstall` 4.5 and can differ in other versions:
 
 ### Required Settings
 
@@ -139,8 +139,9 @@ The `archinstall` script will present a menu. Configure each option:
    - Locale language: Choose your language (e.g., en_US)
    - Locale encoding: UTF-8 (default)
 
-2. **Mirrors**
+2. **Mirrors and repositories**
    - Select mirror region closest to your location
+   - Under "Optional repositories", enable `multilib` for 32-bit application support
 
 3. **Disk configuration**
    - Choose "Partitioning"
@@ -148,50 +149,44 @@ The `archinstall` script will present a menu. Configure each option:
    - Enter mount point: `/mnt/archinstall`
 
 4. **Swap**
-   - Enable if you created a swap partition
+   - This option adds compressed swap in RAM (zram). It does not control the swap partition you created
 
 5. **Bootloader**
-   - Recommended: `grub-install` for broader compatibility
-   - Alternative: `systemd-bootctl` for UEFI systems
+   - Recommended: `Grub`. HyprFlux installs its boot menu theme only for GRUB
+   - Alternative: `Systemd-boot` for UEFI systems
 
 6. **Hostname**
    - Enter a name for your computer (e.g., `arch`)
 
-7. **Root password**
-   - Set a strong password for the root account
-
-8. **User account**
-   - Create a regular user account
-   - Add to user account to sudo group access
+7. **Authentication**
+   - Root password: Set a strong password for the root account
+   - User account: Create a regular user and make it a superuser (sudo). The HyprFlux installer needs `sudo`
 
 ### Profile and Software
 
-9. **Profile**
+8. **Profile**
    - Select "Type" → "Minimal"
    - This installs a base system without desktop environment
 
-10. **Audio**
-    - Select "Pipewire" (modern audio system)
+9. **Applications**
+   - Audio: Select "pipewire". Do not select "pulseaudio", because the HyprFlux installer stops when PulseAudio is installed
 
-11. **Kernels**
+10. **Kernels**
     - Keep default "linux" kernel
     - Add "linux-lts" for stability if desired
 
-12. **Network configuration**
-    - Select "Use NetworkManager"
+11. **Network configuration**
+    - Select "Use Network Manager (default backend)"
 
-13. **Additional packages**
+12. **Additional packages**
     - Add essential packages: `git vim`
-
-14. **Optional repositories**
-    - Enable `multilib` for 32-bit application support
 
 ### Final Settings
 
-15. **Timezone**
+13. **Timezone**
     - Select your timezone
 
-16. **Automatic time sync (NTP)**
+14. **Automatic time sync (NTP)**
     - Leave enabled (recommended)
 
 ## Step 7: Install System
@@ -218,10 +213,8 @@ The `archinstall` script will present a menu. Configure each option:
 
 ## Next Steps
 
-Your minimal Arch Linux system is now ready!
+Your minimal Arch Linux system is ready.
 
-**Congratulations!** 🎉 You've successfully installed Arch Linux and can now proudly say "I use Arch, btw!"
-
-::: info Contiune the HyprFlux Installation
-Now go to this -> [HyprFlux Installation](/complete/hyprflux.md)
+::: info Continue the HyprFlux installation
+Go to the [existing Arch installation guide](/general/installation).
 :::

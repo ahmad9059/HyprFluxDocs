@@ -7,7 +7,7 @@ description: The HyprFlux module that starts session applications when Hyprland 
 
 Path: `~/.config/hypr/UserConfigs/startup-apps.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/startup-apps.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/startup-apps.lua).
 
 This module registers the applications that start when the compositor session begins. It replaces the old `exec-once` entries with a `hyprland.start` callback.
 
@@ -29,7 +29,7 @@ end)
 
 The current module starts:
 
-1. `awww-daemon --format xrgb`
+1. `StartupWallpapers.sh`, which starts the AWWW daemon and restores the saved image or video wallpaper on each monitor
 2. the D-Bus and systemd environment imports
 3. the HyprFlux Polkit helper
 4. NetworkManager's tray applet
@@ -37,9 +37,9 @@ The current module starts:
 6. Waybar
 7. `hyprctl setcursor Bibata-Modern-Classic 24`, which reapplies the cursor theme at every start
 8. the text and image clipboard watchers for Cliphist
-9. Hypridle
+9. Hypridle, through `systemctl --user start hypridle.service`
 
-QuickShell, AGS, and `swww-daemon` are not part of the current startup path. The video wallpaper through mpvpaper and wallpaper rotation exist only as disabled examples.
+QuickShell, AGS, and `swww-daemon` are not part of the current startup path. Automatic wallpaper rotation exists only as a disabled example. The [wallpaper](/features/wallpapers) selection is stored in `~/.local/state/hyprflux/wallpapers.json`, not in this module.
 
 ## Add a startup application
 

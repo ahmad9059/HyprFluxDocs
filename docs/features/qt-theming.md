@@ -5,20 +5,20 @@ description: How HyprFlux configures GTK, Qt5, Qt6, Kvantum, icons, and cursors,
 
 # GTK, Qt, Kvantum, Icons, and Cursors
 
-HyprFlux ships toolkit configuration for GTK, Qt5, Qt6, and Kvantum. The settings are static, and first-boot overrides can take precedence over the installer defaults. There is no single wallpaper-derived or unified theme state, so check what is actually active rather than assuming one source wins.
+HyprFlux ships toolkit configuration for GTK, Qt5, Qt6, and Kvantum. The settings are static. There is no single wallpaper-derived or unified theme state, so each toolkit keeps its own configuration.
 
 ## Configuration ownership
 
 | Area | Owner |
 |---|---|
-| Qt packages | `qt5ct`, `qt6ct`, `qt6-svg`, and `kvantum` in the main package batch |
+| Qt packages | `qt5ct`, `qt6ct`, `qt6-svg`, `kvantum`, and `kvantum-qt5` in the main package batch |
 | Qt configuration | `~/.config/qt5ct/` and `~/.config/qt6ct/`, deployed by `modules/02-dotfiles.sh` |
 | Kvantum | `~/.config/Kvantum/`, deployed by module 02 |
 | GTK themes | Bundled `.themes`, installed by `modules/04-themes.sh`. Settings written by `modules/07-gtk.sh` |
-| Icons | Papirus packages and the Papirus-Dark selection from modules 04 and 07 |
+| Icons | `papirus-icon-theme` with cyan folders from module 04, and the Papirus-Dark selection from module 07 |
 | Xcursor | Future Black during theme setup, with Bibata values in the Hyprland environment |
 | Hyprcursor | Bibata Modern Classic, set at every session start by `startup-apps.lua` |
-| First-boot overrides | `~/.config/hypr/initial-boot.sh` |
+| Hyprtoolkit colors | `~/.config/hypr/hyprtoolkit.conf`, deployed by module 02 |
 
 See `dotsSetup.sh` for the module order.
 
@@ -31,7 +31,7 @@ Both shipped controller files select:
 | Color scheme | Bundled Catppuccin Mocha color file |
 | Palette | Custom |
 | Icon theme | `Papirus-Dark` |
-| Widget style | `Fusion` |
+| Widget style | `kvantum` |
 | Fixed font | Adwaita Sans 10 |
 | General font | Adwaita Sans 12 |
 
@@ -44,39 +44,43 @@ HyprFlux bundles exactly two Kvantum themes:
 - `catppuccin-mocha-blue`
 - `catppuccin-latte-blue`
 
-The shipped Kvantum configuration and the first-boot script select Mocha Blue:
+The shipped Kvantum configuration selects Mocha Blue. To select it again after a change, run:
 
 ```bash
 kvantummanager --set catppuccin-mocha-blue
 ```
 
-However, Qt5ct and Qt6ct both select `Fusion`, and HyprFlux does not set `QT_STYLE_OVERRIDE=kvantum`. Kvantum is therefore installed and configured but is not the active Qt widget style under the shipped controller settings.
+Qt5ct and Qt6ct both select `kvantum`, so Kvantum is the active style for Qt Widgets applications. The `kvantum` package provides the Qt6 engine and `kvantum-qt5` provides the Qt5 engine. Kvantum does not style Qt Quick/QML applications.
 
-## Environment conflict
+## Platform theme variable
 
-`env-variables.lua` sets `QT_QPA_PLATFORMTHEME` first to `qt5ct` and then to `qt6ct`. One process environment cannot keep both values, so the later value wins. Check the application environment instead of assuming each Qt major version reaches its matching controller. See [Diagnose the active theme](#diagnose-the-active-theme).
+`env-variables.lua` sets `QT_QPA_PLATFORMTHEME` once, to `qt5ct`. This value works for both Qt versions, because the Qt6ct plugin also answers to the `qt5ct` name. Do not add a second assignment for `qt6ct`. The later value wins, and it breaks Qt5 theme integration.
 
-## Install and first-boot precedence
+## Hyprtoolkit applications
 
-| Setting | Installer and modules | First Hyprland boot | Result |
-|---|---|---|---|
-| GTK theme | `HyprFlux-Compact` | `Material-DeepOcean-BL` through gsettings | Gsettings-aware apps receive Material. GTK settings files still name HyprFlux-Compact |
-| Icons | `Papirus-Dark` | `Papirus-Dark` | Consistent |
-| GTK cursor | `Future-black Cursors` | `Moga-Cursor` | Conflicting. Moga is not installed by this source |
-| Hyprcursor | `Bibata-Modern-Classic`, size 24 | `hyprctl setcursor` reapplies it | Installed and selected for Hyprland-native cursors |
-| Xcursor | Environment names Bibata | Unchanged | No legacy Bibata `cursors/` payload is installed, so legacy clients may fall back |
-| GTK font | Adwaita Sans 11 | Unchanged | Remains the intended GTK font |
-| Kvantum theme | Catppuccin Mocha Blue | Selected again | Theme exists, but the Qt controllers still use Fusion |
+Native Hyprtoolkit applications, such as the `hyprpolkitagent` password dialog, use neither Qt5ct nor Kvantum. They read their colors from `~/.config/hypr/hyprtoolkit.conf`, which ships a matching Catppuccin Mocha palette with blue accents.
 
-The first-boot marker is written without validating all backgrounded commands. If theming looks inconsistent, inspect the current settings rather than rerunning the whole installer. See [Diagnose the active theme](#diagnose-the-active-theme).
+## Installed defaults
+
+| Setting | Value | Notes |
+|---|---|---|
+| GTK theme | `HyprFlux-Compact` | Written to the GTK settings files and gsettings. `Material-DeepOcean-BL` is also installed but not selected |
+| Icons | `Papirus-Dark` | A pacman hook restores the cyan folders after Papirus upgrades |
+| GTK cursor | `Future-black Cursors` | Written to the GTK settings files and gsettings |
+| Hyprcursor | `Bibata-Modern-Classic`, size 24 | `hyprctl setcursor` reapplies it at every session start |
+| Xcursor | `Bibata-Modern-Classic`, size 24 | Set in the environment only. No legacy Bibata `cursors/` payload is installed, so legacy clients may fall back |
+| GTK font | Adwaita Sans 11 | Written to the GTK settings files and gsettings |
+| Kvantum theme | `catppuccin-mocha-blue` | Used by Qt5 and Qt6 widget applications |
+
+The first Hyprland session does not override these values. `initial-boot.sh` only writes a marker file. If theming looks inconsistent, inspect the current settings rather than rerunning the whole installer. See [Diagnose the active theme](#diagnose-the-active-theme).
 
 ## Static colors
 
-Qt, Kvantum, GTK, icons, and cursors use bundled static theme data. They are not generated from the current wallpaper. The central HyprFlux color generator updates Rofi, Waybar, Kitty, SwayNC, and Wlogout, but not these toolkit themes.
+Qt, Kvantum, GTK, icons, and cursors use bundled static theme data. They are not generated from the current wallpaper. The central HyprFlux color generator updates Rofi, Waybar, Kitty, Foot, SwayNC, and Wlogout, but not these toolkit themes.
 
 ## Diagnose the active theme
 
-Because installer defaults, first-boot overrides, and the Qt environment conflict can each win, check what is actually active.
+If an application does not match the installed defaults, check what is actually active.
 
 Open the controllers directly:
 
@@ -91,7 +95,9 @@ Check which `QT_QPA_PLATFORMTHEME` value a running Qt application received. Repl
 tr '\0' '\n' < /proc/$(pgrep -n '<process-name>')/environ | grep '^QT_'
 ```
 
-Check the GTK and Qt settings that first-boot and the installer each wrote:
+The expected value is `QT_QPA_PLATFORMTHEME=qt5ct`. A running application keeps its original environment, so reopen it after you change the variable.
+
+Check the GTK and Qt settings that the installer wrote:
 
 ```bash
 gsettings get org.gnome.desktop.interface gtk-theme

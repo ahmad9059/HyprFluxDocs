@@ -26,10 +26,10 @@ The repository also carries a legacy-named file under `kitty-themes/`, but the a
 | Entry point | Behavior |
 |---|---|
 | `SUPER+RETURN` | Opens the configured default terminal |
-| `SUPER+SHIFT+RETURN` | Calls `Dropterminal.sh` with the configured terminal. Kitty is shipped |
+| `SUPER+SHIFT+RETURN` | Calls `Dropterminal.sh` with the configured terminal. It supports Kitty, Foot, Ghostty, and Alacritty |
 | Waybar terminal control | Resolves `term` from `user-defaults.lua` |
 | `SUPER+E` project selector | Starts Kitty with a selected tmuxifier project |
-| Update scripts | Open Kitty for interactive update workflows |
+| Waybar update control | Opens Kitty for the interactive system update |
 
 Launch it directly with:
 
@@ -49,9 +49,11 @@ Changing `term` in `~/.config/hypr/UserConfigs/user-defaults.lua` changes the no
 
 For a local one-off change, add overrides after the color include in `kitty.conf`. A later declaration wins.
 
-::: warning Theme selector
-HyprFlux Quick Settings shows a **Choose Kitty Terminal Theme** entry, but the script has no matching handler and there is no Kitty theme-switching script. Edit the configuration directly until that workflow exists.
-:::
+To browse other themes, open HyprFlux Quick Settings with `SUPER+SHIFT+E` and select **Choose Kitty Terminal Theme**. It runs `kitten themes` in a Kitty window.
+
+## Virtual machines
+
+HyprFlux installs a launcher at `/usr/local/bin/kitty` that starts the packaged `/usr/bin/kitty`. On a VirtIO virtual GPU, the launcher selects software rendering for Kitty, because Kitty can fail to start with that GPU's OpenGL driver. Physical GPUs keep the normal renderer. If you set `LIBGL_ALWAYS_SOFTWARE` yourself, the launcher does not change it.
 
 ## Validate changes
 

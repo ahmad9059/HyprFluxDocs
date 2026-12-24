@@ -7,7 +7,7 @@ description: The HyprFlux module that sets layout, input, compositor, rendering,
 
 Path: `~/.config/hypr/UserConfigs/user-settings.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/user-settings.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/user-settings.lua).
 
 This module sets layout, input, gesture tuning, compositor behavior, XWayland, rendering, cursor, and debug options through one nested `hl.config` table.
 
@@ -65,7 +65,7 @@ hl.gesture({
 
 ## Hardware-managed values
 
-The installer can update the keyboard layout and related machine-specific values. Review the source comments before you change a generated or detected section, and keep hardware troubleshooting separate from ordinary preference changes.
+The installer rewrites `kb_layout` with the detected keyboard layout. It leaves the other values in this file unchanged. Review the source comments before you change a generated or detected section, and keep hardware troubleshooting separate from ordinary preference changes.
 
 ## Validation
 

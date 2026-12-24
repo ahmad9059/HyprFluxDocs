@@ -7,7 +7,7 @@ description: How to add your own Hyprland bindings in the HyprFlux user layer.
 
 Path: `~/.config/hypr/UserConfigs/user-keybinds.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/user-keybinds.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/user-keybinds.lua).
 
 This module owns personal application and workflow bindings. It loads after the base `configs/keybinds.lua` module and imports application choices from `user-defaults.lua`.
 
@@ -67,11 +67,7 @@ Loading this file later does not mean it overrides a base combination. Matching 
 hyprctl binds
 ```
 
-The shipped source has these unresolved duplicates:
-
-- `SUPER+K`: base layout action and Kdenlive
-- `SUPER+O`: base Dwindle action and Obsidian
-- `SUPER+SHIFT+W`: wallpaper selection and wallpaper effects, both in the user module
+The shipped modules have no duplicate combinations. Kdenlive uses `SUPER+ALT+K`, Obsidian uses `SUPER+ALT+O`, and wallpaper effects use `SUPER+CTRL+W`.
 
 The effective shortcut table is maintained at [Hyprland keybindings](/keybindings/hyprland).
 

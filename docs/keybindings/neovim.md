@@ -5,7 +5,7 @@ description: The custom mappings from the Neovim configuration that HyprFlux ins
 
 # Neovim Keybindings
 
-HyprFlux installs Neovim configuration from the separate [`ahmad9059/nvim`](https://github.com/ahmad9059/nvim) repository. The mappings below were checked at revision `d11951c`, but the installer clones that repository's current HEAD, so a later install can differ.
+HyprFlux installs Neovim configuration from the separate [`ahmad9059/nvim`](https://github.com/ahmad9059/nvim) repository. The mappings below were checked at revision `d11951c`, but the existing-Arch installer clones that repository's current HEAD, so a later install can differ. The ISO contains the copy that was current when the image was built.
 
 The leader key is `Space`. NvChad adds its own mappings on top, so use `:map`, `:nmap`, or `:Telescope keymaps` in the installed editor for the full runtime list.
 
@@ -29,7 +29,7 @@ The configuration removes NvChad's Normal-mode `Space H` and `Space V` terminal 
 
 ## HTTP requests
 
-These mappings call the Kulala plugin in `.http` and `.rest` files.
+These mappings call the Kulala plugin in `.http` and `.rest` files. The `R` is uppercase, so press `SHIFT+R` after `Space`.
 
 | Keys | Action |
 |---|---|

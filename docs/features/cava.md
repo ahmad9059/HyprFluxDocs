@@ -17,17 +17,17 @@ The shipped file declares active Pulse and PipeWire `method`/`source` pairs in t
 
 ## Waybar Cava
 
-Waybar does not read `~/.config/cava/config`. Its module runs `WaybarCava.sh`, which writes `/tmp/bar_cava_config` with:
+Waybar does not read `~/.config/cava/config`. Its module runs `WaybarCava.sh`, which writes a private temporary configuration under `$XDG_RUNTIME_DIR` with:
 
 | Setting | Value |
 |---|---|
-| Frame rate | 30 FPS |
+| Frame rate | 15 FPS |
 | Bars | 10 |
 | Input | Pulse, automatic source |
 | Output | Raw ASCII |
 | ASCII range | 7 |
 
-The script runs Cava against that temporary file and converts numeric output to compact glyphs for Waybar. There is no `config-waybar` file, click action, or periodic restart setting in the shipped module.
+The script runs Cava against that temporary file and converts numeric output to compact glyphs for Waybar. Each bar owns its own Cava process and removes its temporary configuration on exit. Waybar hides the module when Cava is not installed, and restarts the script 5 seconds after it exits. There is no `config-waybar` file or click action in the shipped module.
 
 ## Launch and diagnose
 
@@ -43,16 +43,12 @@ Run the Waybar adapter directly for diagnostics:
 ~/.config/hypr/scripts/WaybarCava.sh
 ```
 
-Stop only that adapter process with:
-
-```bash
-pkill -f 'cava -p /tmp/bar_cava_config'
-```
+Press `CTRL+C` to stop it. This does not affect the visualizer in the bar.
 
 ## Customization
 
 - Edit `~/.config/cava/config` for terminal Cava.
-- Edit `WaybarCava.sh` only if you want to change Waybar's generated temporary configuration, then reload Waybar.
+- Edit the `cava()` function in `~/.config/hypr/scripts/hyprflux/waybar.py` only if you want to change Waybar's generated temporary configuration, then reload Waybar. `WaybarCava.sh` is a wrapper around that function.
 - Bundled shader files stay inactive unless you enable a compatible SDL/GLSL output path.
 
 HyprFlux ships no Cava keybinding, floating window rule, alternate performance profile, or wallpaper-driven color updater.

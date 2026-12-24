@@ -5,25 +5,25 @@ description: How HyprFlux detects GPU, monitor, laptop, input, audio, and Blueto
 
 # Hardware and Generated State
 
-HyprFlux detects hardware during installation and during a rerun of its modules. Detection always falls back to a safe default instead of stopping the whole install.
+HyprFlux detects hardware during installation and during a rerun of its modules. Detection always falls back to a safe default instead of stopping the whole install. The ISO and the existing-Arch installer share the detection module, but they install graphics drivers and configure displays differently.
 
-This page describes behavior at HyprFlux source revision [`0f62647`](https://github.com/ahmad9059/HyprFlux/tree/0f62647d95178eefa7cf8cd1b66760e93a260ef7).
+This page describes behavior at HyprFlux source revision [`88d7f95`](https://github.com/ahmad9059/HyprFlux/tree/88d7f95e7e1d707e72699260f4207b9d61ccf7f9).
 
 ## Ownership matrix
 
 | Area | Installer or generator | Runtime owner | Inspect with |
 |---|---|---|---|
-| GPU | `modules/16-hardware-detect.sh` and the NVIDIA installer scripts | `UserConfigs/env-variables.lua` marker block | `lspci -k`, `ls -l /dev/dri`, `sed -n '/GPU_CONFIG_START/,/GPU_CONFIG_END/p' ~/.config/hypr/UserConfigs/env-variables.lua` |
+| GPU | `modules/16-hardware-detect.sh`, plus the NVIDIA scripts on existing Arch or the ISO driver step | `UserConfigs/env-variables.lua` marker block | `lspci -k`, `ls -l /dev/dri`, `sed -n '/GPU_CONFIG_START/,/GPU_CONFIG_END/p' ~/.config/hypr/UserConfigs/env-variables.lua` |
 | Displays | `modules/15-monitors.sh` and `modules/16-hardware-detect.sh` | `monitors.lua`, then Hyprland | `hyprctl monitors all`, `Hyprland --config ~/.config/hypr/hyprland.lua --verify-config` |
 | Workspaces | `nwg-displays` | `workspaces.lua` | `hyprctl workspaces` |
 | Keyboard layout | `modules/16-hardware-detect.sh` | `UserConfigs/user-settings.lua` | `hyprctl devices`, `localectl status` |
-| Laptop keys and touchpad | Shipped configuration | `UserConfigs/laptops.lua`, `TouchPad.sh` | `hyprctl devices`, `hyprctl binds` |
+| Laptop keys and touchpad | Shipped configuration | `UserConfigs/laptops.lua`, `TouchPad.sh`, `scripts/hyprflux/devices.py` | `hyprctl devices`, `hyprctl binds` |
 | Battery and backlights | Kernel, sysfs, and installed packages | `Battery.sh`, `Brightness.sh`, `BrightnessKbd.sh` | `ls /sys/class/power_supply`, `brightnessctl -l` |
 | Audio | `base-installer/install-scripts/pipewire.sh` | PipeWire, WirePlumber, `Volume.sh` | `systemctl --user status pipewire wireplumber`, `wpctl status` |
 | Bluetooth | `base-installer/install-scripts/bluetooth.sh` | BlueZ, plus optional Blueman UI | `systemctl status bluetooth`, `rfkill list bluetooth` |
-| Temperature | `modules/16-hardware-detect.sh` | The Waybar `temperature` module | `hwmon-path` in `~/.config/waybar/Modules` |
+| Temperature | `modules/16-hardware-detect.sh` | The Waybar `temperature` module | `hwmon-name` or `hwmon-path` in `~/.config/waybar/Modules` |
 
-The source paths are in the [`HyprFlux` repository](https://github.com/ahmad9059/HyprFlux/tree/0f62647d95178eefa7cf8cd1b66760e93a260ef7).
+The source paths are in the [`HyprFlux` repository](https://github.com/ahmad9059/HyprFlux/tree/88d7f95e7e1d707e72699260f4207b9d61ccf7f9).
 
 ## GPU configuration
 
@@ -35,7 +35,12 @@ The hardware module reads display-class PCI devices and classifies them as NVIDI
 -- >>> GPU_CONFIG_END <<<
 ```
 
-On hybrid systems it orders the real `/dev/dri/card*` nodes in `AQ_DRM_DEVICES`. NVIDIA installation separately installs the DKMS driver and utilities, adds the NVIDIA modules to the initramfs, enables DRM modesetting and fbdev, and blacklists Nouveau.
+On hybrid systems it orders the real `/dev/dri/card*` nodes in `AQ_DRM_DEVICES`. The ISO removes that line, because card numbers in the live system can differ from the installed system.
+
+Driver installation depends on the route:
+
+- **Existing Arch:** on NVIDIA systems, the installer adds the `nvidia-dkms` driver and utilities, and blacklists Nouveau. It also adds the NVIDIA modules to the initramfs and enables DRM modesetting and fbdev.
+- **ISO:** the installer selects bundled drivers for your NVIDIA, AMD, or Intel graphics. NVIDIA uses the prebuilt open kernel modules, not DKMS. Older NVIDIA cards use Nouveau, and the generated GPU block is then empty. See the [review step](/general/iso-installation#_6-review).
 
 Do not edit the generated marker block by hand. Put deliberate environment overrides outside it, and only after you check the detected driver and card order. Then validate the full configuration:
 
@@ -49,9 +54,9 @@ Virtual-only graphics get an empty GPU block on purpose, so the compositor defau
 
 ## Displays
 
-`hyprland.lua` loads `monitors.lua` and `workspaces.lua`. Both are generated files, and `nwg-displays` can overwrite them. For normal display changes, use Quick Settings and **Configure Monitors (nwg-displays)**.
+`hyprland.lua` loads `monitors.lua` and `workspaces.lua`. Both are generated files, and `nwg-displays` can overwrite them. For normal display changes, open Quick Settings with `SUPER+SHIFT+E` and select **Configure Monitors / Workspaces**, which starts `nwg-displays`.
 
-Detection tries a live Hyprland session first, then `wlr-randr`, then `xrandr`, and finally a 1920x1080@60 fallback. The installer has two monitor generators, in modules 15 and 16. Module 16 runs later and is the more defensive writer. Both also write a legacy `monitors.conf`, but the active Lua entrypoint uses `monitors.lua`.
+On an ISO installation, `monitors.lua` starts with one rule that uses the preferred mode of every connected display. On existing Arch, detection tries a live Hyprland session first, then `wlr-randr`, then `xrandr`, and finally a 1920x1080@60 fallback. The installer has two monitor generators, in modules 15 and 16. Module 16 runs later and is the more defensive writer. Both also write a legacy `monitors.conf`, but the active Lua entrypoint uses `monitors.lua`.
 
 Inspect the current outputs before you change files:
 
@@ -61,20 +66,23 @@ hyprctl workspaces
 Hyprland --config ~/.config/hypr/hyprland.lua --verify-config
 ```
 
-`Monitor_Profiles/default.lua` is an installer snapshot, and `MonitorProfiles.sh` is a separate Rofi copy workflow. Selecting one of those profiles copies it to `monitors.lua` but does not reliably reload Hyprland. If you use it, review the result and run `hyprctl reload` yourself.
+`Monitor_Profiles/default.lua` is an installer snapshot, and `MonitorProfiles.sh` lists the `.lua` files in that folder. To use it, select **Choose Monitor Profiles** in Quick Settings. It checks the Lua syntax, copies the profile to `monitors.lua`, and reloads Hyprland. If the reload reports an error, it restores the previous file.
 
 ## Laptop behavior
 
 `UserConfigs/laptops.lua` loads on desktops and laptops, so the generic backlight, touchpad, and F6 screenshot bindings are registered everywhere. They work only when the matching hardware exists. The ASUS bindings are registered only when `rog-control-center` or `asusctl` is installed.
 
-The shipped touchpad name is specific to the maintainer's ASUS laptop. Find your device and update both files together:
+The touchpad key toggles every pointer device with `touchpad` in its name. If your device uses another name, find it with `hyprctl devices`:
 
 ```bash
 hyprctl devices
 ```
 
-- `~/.config/hypr/UserConfigs/laptops.lua`: `Touchpad_Device`
-- `~/.config/hypr/scripts/TouchPad.sh`: `TOUCHPAD_DEVICE`
+Then set the exact name in `~/.config/hypr/UserConfigs/env-variables.lua`, outside the GPU marker block, and sign in again:
+
+```lua
+hl.env("HYPRFLUX_TOUCHPAD", "your-device-name")
+```
 
 The lid-switch bindings in `laptops.lua` are commented examples. The active entrypoint also loads `UserConfigs/LaptopDisplay.lua`. If you adopt the file-writing example, test with an external display connected and keep a known-good monitor configuration available. Do not enable both example approaches at once.
 
@@ -121,7 +129,9 @@ The `XF86Rfkill` binding calls `AirplaneMode.sh`, which toggles Wi-Fi only. Mana
 
 ## Installer logs
 
-The log root is `${HYPRFLUX_LOGS_DIR:-$HOME/HyprFlux/logs}`:
+An ISO installation keeps its logs in `/var/log/hyprflux-installer`, which needs `sudo` to read. The `live/` folder covers the installation on your computer, and `install-logs/` covers the build of the image. There is no `~/HyprFlux` folder.
+
+On existing Arch, the log root is `${HYPRFLUX_LOGS_DIR:-$HOME/HyprFlux/logs}`:
 
 | Path | Content |
 |---|---|

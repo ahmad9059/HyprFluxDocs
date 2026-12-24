@@ -63,7 +63,9 @@ hyprctl monitors -j
 
 `nwg-displays` writes both a compatibility `.conf` output and the active Lua output for Hyprland 0.55 and newer. Its native profiles are JSON under `~/.config/nwg-displays/profiles/`.
 
-HyprFlux also ships a separate Rofi profile picker under `~/.config/hypr/Monitor_Profiles/`. That picker prefers `.lua` profiles. A `.conf`-only profile cannot configure the current Lua session, and the shipped picker does not create the backup that its older README promises.
+HyprFlux also ships a separate Rofi profile picker for the `.lua` files in `~/.config/hypr/Monitor_Profiles/`. To save a profile, copy `monitors.lua` to that directory under a new name. The installer overwrites `default.lua`, so do not use that name.
+
+To apply a profile, open Quick Settings with `SUPER+SHIFT+E` and select **Choose Monitor Profiles**. The picker checks the file, copies it over `monitors.lua`, and reloads Hyprland. If the reload reports an error, the picker restores the previous file. After a successful reload it keeps no backup, although the README in that directory mentions `Previous_Profile.conf`. The picker ignores `.conf` profiles.
 
 ## Installer regeneration
 

@@ -7,7 +7,7 @@ description: The HyprFlux module for animation curves, leaves, and presets.
 
 Path: `~/.config/hypr/UserConfigs/user-animations.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/user-animations.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/user-animations.lua).
 
 This module enables animations, declares named curves, and maps animation leaves to those curves.
 
@@ -43,13 +43,13 @@ Child leaves inherit from broader animation categories unless you configure them
 
 ## Presets
 
-HyprFlux ships Lua presets under `~/.config/hypr/animations/`, including a disabled-animation preset. The animation selector does not load a preset in place. It copies the selected file over `UserConfigs/user-animations.lua`, then runs `hyprctl reload`.
+HyprFlux ships Lua presets under `~/.config/hypr/animations/`, including a disabled-animation preset. The animation selector does not load a preset in place. It checks the selected file with `luac -p`, copies it over `UserConfigs/user-animations.lua`, and runs `hyprctl reload config-only`. If the reload reports an error, the selector restores the previous file.
 
 ::: warning Preset selection replaces the loaded file
-Keep personal animation work somewhere else before you choose a preset. The selector overwrites `UserConfigs/user-animations.lua`.
+Keep personal animation work somewhere else before you choose a preset. The selector overwrites `UserConfigs/user-animations.lua` and keeps no backup after a successful reload.
 :::
 
-Some preset headers still mention `hyprctl config full-reload`. The current selector uses the supported `hyprctl reload` command.
+The preset headers still mention `hyprctl config full-reload`. The current selector does not use that command.
 
 ## Disable animations
 

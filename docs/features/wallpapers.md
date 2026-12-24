@@ -5,15 +5,17 @@ description: How HyprFlux handles image and video wallpapers with AWWW and mpvpa
 
 # Wallpapers
 
-HyprFlux uses AWWW for image wallpapers and mpvpaper for video wallpapers. Wallpaper state also backs the image effects, the alternate Hyprlock background, and GameMode restoration. It does not generate the desktop application palette.
+HyprFlux uses AWWW for image wallpapers and mpvpaper for video wallpapers. Wallpaper state also backs the image effects and the alternate Hyprlock background. It does not generate the desktop application palette.
 
 ## Ownership chain
 
 1. `modules/12-wallpapers.sh` replaces `~/Pictures/wallpapers` with a shallow clone of [WallpaperBank](https://github.com/ahmad9059/WallpaperBank).
 2. The same module installs bundled prebuilt `awww` and `awww-daemon` binaries under `/usr/local/bin`, with `awww-git` through `yay` as a fallback.
-3. `startup-apps.lua` starts `awww-daemon --format xrgb`.
-4. Scripts under `~/.config/hypr/UserScripts/` select, transform, randomize, or rotate images.
+3. `startup-apps.lua` runs `StartupWallpapers.sh`, which starts `awww-daemon` and restores the saved wallpaper of each monitor.
+4. Scripts under `~/.config/hypr/UserScripts/` select, transform, randomize, or rotate images. They are wrappers around `~/.config/hypr/scripts/hyprflux/wallpaper.py`.
 5. `mpvpaper`, installed through the repository or AUR helper, handles user-added video files.
+
+The ISO sets a wallpaper on the first login. The one-line installer does not, so select one after you install.
 
 The wallpaper repository and Neovim repository are external and not pinned by the installer. At the time of the last audit, the wallpaper bank contained static images and GIFs but no supported video files.
 
@@ -21,15 +23,16 @@ The wallpaper repository and Neovim repository are external and not pinned by th
 
 | File | Purpose |
 |---|---|
-| `~/.config/rofi/.current_wallpaper` | Symlink used by `GameMode.sh` to restore the wallpaper |
-| `~/.config/hypr/wallpaper_effects/.wallpaper_current` | Effects input and alternate Hyprlock background |
-| `~/.config/hypr/wallpaper_effects/.wallpaper_modified` | Generated effect output |
+| `~/.local/state/hyprflux/wallpapers.json` | Saved image or video for each monitor, restored at session start |
+| `~/.config/rofi/.current_wallpaper` | Symlink to the last applied image |
+| `~/.config/hypr/wallpaper_effects/.wallpaper_current` | Copy of the last applied image, used as the alternate Hyprlock background |
+| `~/.cache/hyprflux/effects/` | Generated effect output, one file for each monitor |
 
 These are runtime artifacts. They do not feed color generation for Waybar, Kitty, SwayNC, Wlogout, or Rofi.
 
 ## AWWW versus SWWW
 
-AWWW is the active image engine. The `swww` package remains in the install and final-check inventories as source residue, but no active `swww-daemon` or `swww img` workflow ships. Do not start both wallpaper daemons.
+AWWW is the active image engine. The `swww` package remains in the install inventory as source residue, but no active `swww-daemon` or `swww img` workflow ships. Do not start both wallpaper daemons.
 
 ## Select an image
 
@@ -39,24 +42,26 @@ The supported selector is:
 ~/.config/hypr/UserScripts/WallpaperSelect.sh
 ```
 
-It searches the wallpaper bank recursively, generates Rofi thumbnails, and can show supported image and video files. For an image selection it:
+Press `SUPER+SHIFT+W` to open it. It searches the wallpaper bank recursively and lists supported image and video files, with thumbnails for images. The first entry, **Random wallpaper**, picks any listed file. For an image selection it:
 
-1. Stops mpvpaper, swaybg, and hyprpaper.
-2. Starts AWWW if needed.
-3. Applies the image to the focused monitor.
-4. Calls `WallpaperAwww.sh` to synchronize the restoration and effect state.
+1. Starts AWWW if needed.
+2. Applies the image to the focused monitor, without a transition.
+3. Stops the HyprFlux video wallpaper on that monitor, if one is running.
+4. Saves the selection for that monitor and updates the runtime state files.
 
-The active Waybar application drawer exposes this selector. The source binds both the selector and the effect menu to `SUPER+SHIFT+W`, so that binding is not a reliable way to open only one menu.
+To use a different directory, pass it as the first argument or set `HYPRFLUX_WALLPAPER_DIR`.
+
+The active Waybar application drawer also exposes this selector through a middle-click on the menu or wallpaper icon.
 
 ## Apply image effects
 
-Run:
+`SUPER+CTRL+W` runs:
 
 ```bash
 ~/.config/hypr/UserScripts/WallpaperEffects.sh
 ```
 
-The Rofi menu applies ImageMagick transforms such as grayscale, blur, edge detection, emboss, negate, oil paint, posterize, sepia, sharpen, vignette, and zoom. The output is displayed through AWWW without changing the source image.
+The Rofi menu applies ImageMagick transforms such as grayscale, blur, edge detection, emboss, negate, oil paint, posterize, sepia, sharpen, vignette, and zoom. The effect applies to the focused monitor through AWWW, without changing the source image. It needs an image wallpaper, not a video. Select **No Effects** to return to the original image. Effects are not saved, so the next session restores the original image.
 
 ## Pick a random image
 
@@ -66,7 +71,7 @@ The Rofi menu applies ImageMagick transforms such as grayscale, blur, edge detec
 ~/.config/hypr/UserScripts/WallpaperRandom.sh
 ```
 
-It chooses a static image, applies it to the focused monitor, and updates the runtime state files. It does not select videos.
+It chooses an image, applies it to the focused monitor, and updates the runtime state files. It does not select videos.
 
 ## Automatic rotation
 
@@ -76,21 +81,17 @@ Automatic rotation is off by default. The example in `startup-apps.lua` would ca
 ~/.config/hypr/UserScripts/WallpaperAutoChange.sh ~/Pictures/wallpapers
 ```
 
-The script shuffles paths and waits 1,800 seconds between changes on the focused monitor.
-
-::: warning Auto-change defect
-The current refresh chain calls the removed `WallpaperSwww.sh`, and the script does not filter every discovered file to image formats. Do not enable automatic rotation as an unattended workflow until those source issues are fixed.
-:::
+The script picks a random image, applies it to the monitor that is focused at that moment, and waits 1,800 seconds before the next change. Set `HYPRFLUX_WALLPAPER_INTERVAL` to change the interval in seconds. It ignores videos and other files. If a change fails, the script shows a notification and stops.
 
 ## Video wallpaper
 
-Add an `.mp4`, `.mkv`, `.mov`, or `.webm` file to the wallpaper directory and select it through `WallpaperSelect.sh`. The immediate path stops AWWW and starts:
+Add an `.mp4`, `.mkv`, `.mov`, or `.webm` file to the wallpaper directory and select it through `WallpaperSelect.sh`. The selector starts mpvpaper on the focused monitor:
 
 ```bash
-mpvpaper '*' -o 'load-scripts=no no-audio --loop' /path/to/video
+mpvpaper <monitor> -o 'load-scripts=no no-audio --loop' /path/to/video
 ```
 
-The selector also tries to rewrite `startup-apps.lua` so the video returns on the next session. That rewrite has spacing, escaping, and extension-handling defects. Treat immediate playback as available, but treat persistence as unsupported until the source rewrite is fixed. `luac -p` can detect damaged Lua syntax but cannot prove that the generated shell command is correctly spaced or escaped.
+The selection is saved for that monitor, so the video returns in the next session. To stop the video, select an image on the same monitor.
 
 ## Troubleshooting
 
@@ -101,7 +102,7 @@ pgrep -a awww-daemon
 awww query
 ```
 
-If a selection has no effect, run `WallpaperSelect.sh` in a terminal and verify that the focused monitor and source file are detected. The selector needs Rofi, jq, bc, ImageMagick, and AWWW. Video thumbnails also call `ffmpeg`, which is not a direct package inventory item in the pinned source.
+If a selection has no effect, run `WallpaperSelect.sh` in a terminal and read the error it prints. The selector needs Python, Rofi, and AWWW. Videos also need mpvpaper, and effects need ImageMagick. If a video does not start, read the `video-*.log` file in the `hyprflux-*` directory under `$XDG_RUNTIME_DIR`.
 
 ## Related pages
 

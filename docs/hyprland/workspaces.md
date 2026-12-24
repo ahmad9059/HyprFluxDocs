@@ -7,7 +7,7 @@ description: How HyprFlux handles workspace-to-monitor assignments and workspace
 
 Active generated path: `~/.config/hypr/workspaces.lua`
 
-Guide module: `~/.config/hypr/UserConfigs/workspace-rules.lua`
+Manual rules module: `~/.config/hypr/UserConfigs/workspace-rules.lua`
 
 `workspaces.lua` is the active nwg-displays output for workspace-to-monitor assignments. The repository version contains commented examples and registers no workspace rules by default.
 
@@ -48,7 +48,7 @@ hl.workspace_rule({
 
 Prefer `nwg-displays` when the rule assigns workspaces to physical outputs. It writes `workspaces.lua` and can overwrite manual changes on the next apply.
 
-`UserConfigs/workspace-rules.lua` is also required by `hyprland.lua`, despite a stale header that says otherwise. It currently contains only comments, so it has no runtime effect. If you put active rules there, keep them distinct from the nwg-displays assignments to avoid competing rules.
+Use `UserConfigs/workspace-rules.lua` for rules that you maintain by hand. `hyprland.lua` loads it before `workspaces.lua`, so the generated rule takes precedence when both files set the same effect. The shipped file contains only comments and has no runtime effect.
 
 ## Autoreload
 

@@ -7,7 +7,7 @@ description: The HyprFlux module for matching windows and applying placement and
 
 Path: `~/.config/hypr/UserConfigs/window-rules.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/0f62647d95178eefa7cf8cd1b66760e93a260ef7/.config/hypr/UserConfigs/window-rules.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/88d7f95e7e1d707e72699260f4207b9d61ccf7f9/.config/hypr/UserConfigs/window-rules.lua).
 
 This module classifies windows with tags, places applications on workspaces, and applies effects such as floating, sizing, opacity, pinning, and idle inhibition. It replaces the old `windowrule`, `windowrulev2`, and `layerrule` lines.
 
@@ -51,7 +51,9 @@ hl.window_rule({
 })
 ```
 
-Other current effects include `center`, `tile`, `fullscreen`, `no_blur`, `opacity`, `idle_inhibit`, and `workspace`.
+Other current effects include `center`, `fullscreen`, `no_blur`, `opacity`, `idle_inhibit`, `suppress_event`, and `workspace`.
+
+Add `negative:` before a pattern to exclude matching windows. The shipped browser rule uses it to keep the Spotify web app off workspace 2. Spotify opens on the `nyx` special workspace instead.
 
 ## Layer rules
 
@@ -64,6 +66,8 @@ hl.layer_rule({
     match = { namespace = "rofi" },
 })
 ```
+
+The shipped layer rules blur Rofi, notifications, the SwayNC popups and control center, and the Wlogout power menu.
 
 ## Ordering
 

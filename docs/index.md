@@ -35,7 +35,7 @@ hero:
 features:
   - icon: 🛠️
     title: Minimalist
-    details: A cohesive desktop stack with one maintained installation path and configuration set.
+    details: A cohesive desktop stack with one maintained configuration set.
   - icon: ⏱️
     title: Productive
     details: Every component is crafted with productivity and workflow in mind.

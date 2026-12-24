@@ -17,13 +17,13 @@ config.rasi
    `- hyprflux-colors.rasi
 ```
 
-`config.rasi` imports the shared master and overrides its fonts. The master defines the one-column, eight-row launcher and imports the generated palette. Actual launch commands add window mode:
+`config.rasi` imports the shared master and overrides its fonts. The master defines the one-column, eight-row launcher and imports the generated palette. The launcher script `~/.config/hypr/scripts/Launcher.sh` adds window mode:
 
 ```bash
 rofi -show drun -modi drun,filebrowser,run,window
 ```
 
-The default binding is `SUPER+D`.
+The default binding is `SUPER+D`. Only one HyprFlux menu opens at a time. A second shortcut leaves the open menu in place, so press `Esc` to close it first.
 
 The repository's `.config/rofi/` directory is canonical. `hyprflux-colors.rasi` is generated from the central HyprFlux palette and is not regenerated at runtime. Contributors regenerate all tracked color outputs with:
 
@@ -51,22 +51,22 @@ CI checks that the generated files are current and that the canonical `.config` 
 | `config-rofi-Beats.rasi` | Media list |
 | `config-rofi-Beats-menu.rasi` | Media source chooser |
 
-These files are presentations. Their shell scripts own the data collection and the side effects.
+These files are presentations. The data collection and the side effects belong to the Python package `~/.config/hypr/scripts/hyprflux/`. The shell scripts in the next table are its entry points.
 
 ## Live menus
 
 | Menu | How it works |
 |---|---|
-| Clipboard | `ClipManager.sh` reads `cliphist`. The selection is decoded and copied |
-| Calculator | `RofiCalc.sh` evaluates repeated dmenu input with `qalc` and copies the result |
-| Emoji | `RofiEmoji.sh` pipes embedded emoji data to dmenu and copies the selected symbol |
-| Wallpapers | `WallpaperSelect.sh` builds image and video previews and applies the selection |
+| Clipboard | `ClipManager.sh` reads `cliphist`. The selection is decoded and copied. `CTRL+Delete` removes an entry, and `ALT+Delete` clears the history after a confirmation |
+| Calculator | `RofiCalc.sh` evaluates repeated input with `qalc` and copies the result |
+| Emoji | `RofiEmoji.sh` lists `~/.config/hypr/scripts/data/emoji.txt` and copies the selected symbol |
+| Wallpapers | `WallpaperSelect.sh` shows image previews, labels videos, and applies the selection to the focused monitor |
 | Wallpaper effects | `WallpaperEffects.sh` offers ImageMagick transformations |
-| Animations | `Animations.sh` installs a selected Lua preset and reloads Hyprland |
-| Monitor profiles | `MonitorProfiles.sh` prefers Lua profiles and copies the selection to `monitors.lua`. Run `hyprctl reload` afterward |
+| Animations | `Animations.sh` installs a selected Lua preset and reloads Hyprland. It restores the previous file if the reload fails |
+| Monitor profiles | `MonitorProfiles.sh` copies a Lua profile to `monitors.lua` and reloads Hyprland. It restores the previous file if the reload fails |
 | Keybindings | `KeyBinds.sh` shows live `hyprctl binds -j` output. Selecting a row does nothing |
-| Rofi Beats | `RofiBeats.sh` selects online stations, local music, shuffle, or stop |
-| Quick Settings | `HyprFlux_Quick_Settings.sh` dispatches supported configuration tools and scripts |
+| Rofi Beats | `RofiBeats.sh` selects online stations, local music, shuffle, or stop. Edit the stations in `~/.config/hypr/scripts/data/radio-stations.json` |
+| Quick Settings | `HyprFlux_Quick_Settings.sh` opens configuration files, tools, and scripts |
 
 Useful bindings from the shipped Lua modules:
 
@@ -79,12 +79,17 @@ Useful bindings from the shipped Lua modules:
 | `SUPER+SHIFT+E` | HyprFlux Quick Settings |
 | `SUPER+SHIFT+A` | Animation presets |
 | `SUPER+SHIFT+K` | Keybinding search |
+| `SUPER+SHIFT+M` | Rofi Beats |
+| `SUPER+SHIFT+W` | Wallpapers |
+| `SUPER+CTRL+W` | Wallpaper effects |
 
-The wallpaper selector and the effect selector are both bound to `SUPER+SHIFT+W`, so both commands can fire. Use the Waybar wallpaper control, or run one script directly, until that duplicate binding is fixed.
+Quick Settings shows these entries only when the required tool is installed:
 
-::: warning Unsupported menu entries
-Quick Settings shows Kitty-theme, Rofi-theme, and dark/light-theme entries without matching handlers. They are current source defects, not supported workflows. HyprFlux also ships no Waybar layout selector and no Rofi theme selector.
-:::
+- **Choose Kitty Terminal Theme** opens Kitty's own theme browser.
+- **Choose Rofi Theme** opens `rofi-theme-selector`, which comes with Rofi.
+- **Toggle preferred light/dark appearance** changes the GNOME `color-scheme` preference. It does not change the GTK theme.
+
+HyprFlux ships no Waybar layout selector.
 
 ## Troubleshooting
 
@@ -94,7 +99,7 @@ Run the main launcher directly:
 rofi -show drun -modi drun,filebrowser,run,window
 ```
 
-Run a script from a terminal when a specialized menu closes unexpectedly:
+A menu script that fails shows a desktop notification with the error. Run the script from a terminal to see the same message:
 
 ```bash
 bash ~/.config/hypr/scripts/ClipManager.sh
