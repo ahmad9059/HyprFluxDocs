@@ -79,7 +79,7 @@ aside: false
     <span class="download-card-label">v2.0.0</span>
     <h3>Direct download</h3>
     <p>The complete ISO, 4.7 GB</p>
-    <a href="https://downloads.sourceforge.net/project/hyprflux/v2.0.0/hyprflux-2026.12.22-x86_64.iso" target="_blank" rel="noreferrer" class="download-btn">
+    <a href="https://www.hyprflux.dev/v2.0.0/hyprflux-2026.12.22-x86_64.iso" target="_self" class="download-btn">
       Download ISO
     </a>
   </div>

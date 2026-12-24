@@ -21,7 +21,8 @@ hero:
   actions:
     - theme: brand
       text: Download ISO
-      link: https://downloads.sourceforge.net/project/hyprflux/v2.0.0/hyprflux-2026.12.22-x86_64.iso
+      link: https://www.hyprflux.dev/v2.0.0/hyprflux-2026.12.22-x86_64.iso
+      target: _self
     - theme: alt
       text: Quick Start
       link: /general/quickstart.md

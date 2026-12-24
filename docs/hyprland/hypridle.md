@@ -7,7 +7,7 @@ description: The native Hypridle configuration, its listeners, and the correct L
 
 Path: `~/.config/hypr/hypridle.conf`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/hypridle.conf).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3/.config/hypr/hypridle.conf).
 
 Hypridle is a separate daemon and keeps its native `.conf` format. `UserConfigs/startup-apps.lua` starts it as the `hypridle.service` systemd user unit.
 

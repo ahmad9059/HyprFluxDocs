@@ -9,7 +9,7 @@ const docs = path.join(root, "docs");
 const source = process.env.HYPRFLUX_SOURCE
   ? path.resolve(root, process.env.HYPRFLUX_SOURCE)
   : path.resolve(root, "../HyprFlux");
-const sourceRevision = "09fe246877479c155692163c58f09ddbb749c044";
+const sourceRevision = "ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3";
 const errors = [];
 
 const expectedRoutes = [
@@ -88,7 +88,7 @@ for (const [file, pattern, description] of contentRules) {
   if (!pattern.test(content)) errors.push(`${file} is missing its ${description}`);
 }
 
-const isoLink = /https:\/\/downloads\.sourceforge\.net\/\S+?\.iso(?!\.)/;
+const isoLink = /https:\/\/www\.hyprflux\.dev\/v\S+?\.iso(?!\.)/;
 const [homeIso, downloadIso] = await Promise.all(
   ["index.md", "general/download.md"].map(async (file) => (await readFile(path.join(docs, file), "utf8")).match(isoLink)?.[0]),
 );

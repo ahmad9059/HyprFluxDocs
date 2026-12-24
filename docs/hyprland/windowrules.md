@@ -7,7 +7,7 @@ description: The HyprFlux module for matching windows and applying placement and
 
 Path: `~/.config/hypr/UserConfigs/window-rules.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.config/hypr/UserConfigs/window-rules.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3/.config/hypr/UserConfigs/window-rules.lua).
 
 This module classifies windows with tags, places applications on workspaces, and applies effects such as floating, sizing, opacity, pinning, and idle inhibition. It replaces the old `windowrule`, `windowrulev2`, and `layerrule` lines.
 

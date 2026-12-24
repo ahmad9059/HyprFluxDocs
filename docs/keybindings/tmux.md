@@ -5,7 +5,7 @@ description: The custom tmux mappings that ship with HyprFlux.
 
 # Tmux Keybindings
 
-These are the custom declarations in the shipped [`~/.tmux.conf`](https://github.com/ahmad9059/HyprFlux/blob/09fe246877479c155692163c58f09ddbb749c044/.tmux.conf). Tmux defaults and plugin mappings vary by installed version, so inspect the effective table with `tmux list-keys`.
+These are the custom declarations in the shipped [`~/.tmux.conf`](https://github.com/ahmad9059/HyprFlux/blob/ccf2315b5c55bfe7ad1f96d40bc262ba60b860d3/.tmux.conf). Tmux defaults and plugin mappings vary by installed version, so inspect the effective table with `tmux list-keys`.
 
 `ALT+O` is the configured prefix. Below, **Prefix** means press `ALT+O`, release it, then press the listed key.
 
