@@ -4,9 +4,23 @@ defineProps<{ iso: string }>();
 
 <template>
   <header class="hero">
+    <!-- The picture covers the screen, so on narrow or tall screens it is wider than the window. -->
     <picture>
-      <source media="(max-width: 959px)" type="image/avif" srcset="/home/hero-tall.avif" />
-      <img src="/home/hero-wide.avif" alt="" width="1920" height="1080" fetchpriority="high" />
+      <source
+        media="(max-width: 959px)"
+        type="image/avif"
+        srcset="/home/hero-phone-800.avif 800w, /home/hero-phone-1400.avif 1400w"
+        sizes="max(100vw, 62vh)"
+      />
+      <img
+        src="/home/hero-full-1440.avif"
+        srcset="/home/hero-full-1440.avif 1440w, /home/hero-full-2200.avif 2200w, /home/hero-full-3200.avif 3200w, /home/hero-full-3840.avif 3840w"
+        sizes="max(100vw, 164vh)"
+        alt=""
+        width="3840"
+        height="2355"
+        fetchpriority="high"
+      />
     </picture>
     <div class="text">
       <h1>The Hyprland desktop, already set up</h1>
@@ -41,7 +55,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 100%;
+  object-position: 50% 78%;
 }
 
 /* Keeps the menu and the text readable. */
@@ -51,29 +65,28 @@ img {
   inset: 0;
   background:
     linear-gradient(rgb(10 9 28 / 0.55), transparent 20%),
-    linear-gradient(90deg, rgb(10 9 28 / 0.88) 12%, rgb(10 9 28 / 0.6) 42%, transparent 68%);
+    linear-gradient(90deg, rgb(10 9 28 / 0.72), rgb(10 9 28 / 0.5) 26%, transparent 46%);
 }
 
 .text {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(32px, 5.5vw, 160px);
 }
 
 h1 {
   max-width: 7em;
   color: #fff;
   font-family: "Chakra Petch", var(--vp-font-family-base);
-  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  font-size: clamp(2.6rem, 4.9vw, 7.5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
 
 p {
+  max-width: 19em;
   margin-top: 22px;
   color: #e3e6f7;
   font-size: clamp(1.1rem, 1.5vw, 1.35rem);
