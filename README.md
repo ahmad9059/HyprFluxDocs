@@ -34,6 +34,7 @@ The endpoint streams the current `install.sh` from the main repository. The scri
 - `api/personal.js` - password- and token-protected endpoint (`PERSONAL_PASSWORD`, `GITHUB_TOKEN`).
 - `vercel.json` - route rewrites for `/install`, `/personal`, and `/testing`.
 - `scripts/check-docs.mjs` - route, asset, content, and source-drift checks.
+- `scripts/distrowatch-vote.sh` - casts DistroWatch waiting-list votes through fresh Tor exits (one per IP). Needs `tor` and `curl`.
 
 ## Shared site images
 
