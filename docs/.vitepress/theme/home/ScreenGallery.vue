@@ -2,12 +2,12 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 const screens = [
-  { id: "desktop", name: "Desktop", glow: "#2f55b8", text: "Neovim, a terminal and the notification panel on one desktop.", alt: "HyprFlux desktop with Neovim, a terminal and the notification panel over a pixel art wallpaper" },
+  { id: "desktop", name: "Desktop", glow: "#2f55b8", text: "Neovim, a terminal and the notification panel on one desktop.", alt: "HyprFlux desktop with Neovim, system information in a terminal, an audio visualiser and the notification panel over a pixel art wallpaper" },
   { id: "wallpaper", name: "Wallpapers", glow: "#8a3fb0", text: "Super Shift W opens a picker with previews.", alt: "Wallpaper picker with a grid of previews" },
+  { id: "launcher", name: "Launcher", glow: "#9a5a2a", text: "Super D finds and starts your applications.", alt: "Application launcher with a search field over a colourful wallpaper" },
   { id: "neovim", name: "Neovim", glow: "#2b4f9e", text: "Neovim inside tmux, ready to write code.", alt: "Neovim with a file tree and code" },
-  { id: "music", name: "Music", glow: "#96243f", text: "A music player in the terminal, with album art.", alt: "Terminal music player with album art and a queue" },
   { id: "files", name: "Files", glow: "#14707a", text: "Thunar with matching icons.", alt: "Thunar file manager showing a home folder" },
-  { id: "login", name: "Login", full: 1620, glow: "#5a4a9c", text: "The login screen, themed like the rest.", alt: "Login screen with a pixel art background" },
+  { id: "login", name: "Login", glow: "#5a4a9c", text: "The login screen, themed like the rest.", alt: "Login screen with a pixel art background" },
   { id: "lock", name: "Lock screen", glow: "#3f4a78", text: "A clock and a blurred wallpaper while you are away.", alt: "Lock screen with a large clock" },
 ];
 
@@ -64,12 +64,12 @@ onBeforeUnmount(() => observer?.disconnect());
         @click="show(i)"
       >
         <img
-          :src="`/home/shot-${screen.id}-1160.avif`"
-          :srcset="[800, 1160, 1440, screen.full ?? 1920].map((w) => `/home/shot-${screen.id}-${w}.avif ${w}w`).join(', ')"
+          :src="`/home/view-${screen.id}-1160.avif`"
+          :srcset="[800, 1160, 1440, 2320, 2880].map((w) => `/home/view-${screen.id}-${w}.avif ${w}w`).join(', ')"
           sizes="(min-width: 1860px) and (min-height: 1180px) 1440px, (min-width: 1480px) and (min-height: 860px) 1160px, (min-width: 768px) min(78vw, 1160px, 118vh), 88vw"
           :alt="screen.alt"
-          width="1920"
-          height="1080"
+          width="2880"
+          height="1620"
           loading="lazy"
           decoding="async"
         />
