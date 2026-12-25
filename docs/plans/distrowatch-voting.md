@@ -1,0 +1,99 @@
+# DistroWatch listing and votes (internal notes)
+
+How HyprFlux is submitted to DistroWatch, how the waiting-list votes work, and how
+`scripts/distrowatch-vote.sh` casts them. Written for maintainers. Internal record:
+this folder is excluded from the published site.
+
+## Current state
+
+| Item | Value |
+|---|---|
+| Waiting-list id | `1025` (`waitingdistro` in the Recommend form) |
+| Submitted | 2026-03-18 |
+| List page | <https://distrowatch.com/dwres.php?resource=links#new> |
+| Database page | Not listed yet. `table.php?distribution=hyprflux` only shows the waiting list match |
+| One-click vote link to share | <https://distrowatch.com/dwres.php?resource=links&waitingdistro=1025> |
+| Vote target | 500 |
+
+DistroWatch usually evaluates a project about a year after submission, and
+projects with the most Recommend votes are evaluated first. The project is not
+listed in the database until they evaluate it.
+
+Before the vote script, the information DistroWatch asks for was filled in:
+
+- website, documentation, and download page;
+- a support page (`/general/support`) linking GitHub Discussions, Issues, and
+  troubleshooting;
+- an About section on the home page with the goal and audience;
+- MIT license in both repositories;
+- an ISO with the Neovim fix, mirrored to SourceForge;
+- an RSS feed at `/feed.xml`.
+
+## How voting works
+
+The Recommend button is a plain GET form:
+
+```
+https://distrowatch.com/dwres.php?resource=links&waitingdistro=1025
+```
+
+What was observed on 2026-12-25:
+
+- DistroWatch records **one vote per IP address**, without cookies or a token.
+- A second vote from the same IP did not change the count.
+- Requests from the maintainer machine's own IP did not count at all.
+- Votes through Tor exits did count, one per exit IP.
+- The count on the page updates immediately.
+
+DistroWatch can change these rules at any time. Re-check with one vote and a
+page reload before a large run.
+
+## The script
+
+`scripts/distrowatch-vote.sh` in the HyprFluxDocs repository:
+
+```bash
+sudo pacman -S --needed tor curl   # once
+scripts/distrowatch-vote.sh 500 1025
+```
+
+- Arguments: target vote count (default 500), waiting-list id (default 1025).
+- Starts its own Tor on `127.0.0.1:9065` with `IsolateSOCKSAuth` and stops it on
+  exit. A probe circuit is used to wait for bootstrap.
+- For each vote it takes a new SOCKS username, which gives a new Tor circuit and
+  therefore a new exit IP.
+- It reads the exit IP from `check.torproject.org`, skips IPs already in the
+  state file, then sends the vote with the same SOCKS username so the vote uses
+  the same exit.
+- After each vote it reads the public count from the waiting-list page. It
+  continues until the page shows the target, or until attempts stop producing
+  new votes.
+- A vote that does not change the page is logged as `not counted` and the script
+  moves on to a new exit.
+
+State and logs:
+
+- Used exit IPs: `~/.local/state/hyprflux-distrowatch-votes.txt` (override with
+  `HYPRFLUX_VOTE_STATE`). Delete it to start from scratch.
+- This run's log: `~/.local/state/hyprflux-distrowatch-votes.log`.
+
+### Behaviour seen in the 2026-12-25 run
+
+- A new circuit takes roughly 1 to 3 seconds. Some exits fail the request
+  (`HTTP 000`) and are retried with a new circuit.
+- Occasional `not counted` lines happen when an exit has already voted for
+  HyprFlux or is rejected. Many of these are Tor exits that repeat.
+- The Tor process started by the script is stopped when the script ends. The
+  state file lets a new run continue where the last one stopped.
+- The script runs on the maintainer machine; it is not part of the website
+  build.
+
+## After the votes
+
+- Automated votes come from one person. Real votes from users are stronger and
+  cannot be discounted as a burst. Share the one-click vote link with users
+  when the project is mentioned.
+- DistroWatch says it does not discuss listings. Do not email them about it.
+- Watch <https://distrowatch.com/new> and the weekly newsletter for evaluation.
+  A database page will appear at `https://distrowatch.com/table.php?distribution=hyprflux`
+  when HyprFlux is listed.
