@@ -2,12 +2,12 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 const screens = [
-  { id: "desktop", name: "Desktop", glow: "#5b4bb5", text: "The desktop right after installation, with the Waybar panel on top.", alt: "HyprFlux desktop with the panel and default wallpaper" },
+  { id: "desktop", name: "Desktop", glow: "#2f55b8", text: "Neovim, a terminal and the notification panel on one desktop.", alt: "HyprFlux desktop with Neovim, a terminal and the notification panel over a pixel art wallpaper" },
   { id: "wallpaper", name: "Wallpapers", glow: "#8a3fb0", text: "Super Shift W opens a picker with previews.", alt: "Wallpaper picker with a grid of previews" },
   { id: "neovim", name: "Neovim", glow: "#2b4f9e", text: "Neovim inside tmux, ready to write code.", alt: "Neovim with a file tree and code" },
   { id: "music", name: "Music", glow: "#96243f", text: "A music player in the terminal, with album art.", alt: "Terminal music player with album art and a queue" },
   { id: "files", name: "Files", glow: "#14707a", text: "Thunar with matching icons.", alt: "Thunar file manager showing a home folder" },
-  { id: "login", name: "Login", glow: "#5a4a9c", text: "The login screen, themed like the rest.", alt: "Login screen with a pixel art background" },
+  { id: "login", name: "Login", full: 1620, glow: "#5a4a9c", text: "The login screen, themed like the rest.", alt: "Login screen with a pixel art background" },
   { id: "lock", name: "Lock screen", glow: "#3f4a78", text: "A clock and a blurred wallpaper while you are away.", alt: "Lock screen with a large clock" },
 ];
 
@@ -64,12 +64,12 @@ onBeforeUnmount(() => observer?.disconnect());
         @click="show(i)"
       >
         <img
-          :src="`/home/screen-${screen.id}-800.avif`"
-          :srcset="`/home/screen-${screen.id}-800.avif 800w, /home/screen-${screen.id}-1440.avif 1440w`"
-          sizes="(min-width: 1500px) 1160px, (min-width: 768px) 78vw, 88vw"
+          :src="`/home/shot-${screen.id}-1160.avif`"
+          :srcset="[800, 1160, 1440, screen.full ?? 1920].map((w) => `/home/shot-${screen.id}-${w}.avif ${w}w`).join(', ')"
+          sizes="(min-width: 1860px) and (min-height: 1180px) 1440px, (min-width: 1480px) and (min-height: 860px) 1160px, (min-width: 768px) min(78vw, 1160px, 118vh), 88vw"
           :alt="screen.alt"
-          width="1440"
-          height="810"
+          width="1920"
+          height="1080"
           loading="lazy"
           decoding="async"
         />
@@ -87,12 +87,12 @@ onBeforeUnmount(() => observer?.disconnect());
 @property --glow {
   syntax: "<color>";
   inherits: true;
-  initial-value: #5b4bb5;
+  initial-value: #2f55b8;
 }
 
 /* Dark in both themes, so that the screenshots stand out. */
 .gallery {
-  --slide: min(78vw, 1160px, 118vh);
+  --slide: min(78vw, 1164px, 118vh);
 
   padding: clamp(64px, 8vw, 112px) 0;
   overflow: hidden;
@@ -192,6 +192,16 @@ img { display: block; width: 100%; height: auto; border-radius: 14px; }
 button:focus-visible,
 a:focus-visible,
 .track:focus-visible { outline: 2px solid #41d1ff; outline-offset: 2px; }
+
+/* The exact image width plus the 2px frame: scaling in the browser blurs small text.
+   Keep in step with `sizes` above. */
+@media (min-width: 1480px) and (min-height: 860px) {
+  .gallery { --slide: 1164px; }
+}
+
+@media (min-width: 1860px) and (min-height: 1180px) {
+  .gallery { --slide: 1444px; }
+}
 
 @media (max-width: 1099px) {
   .workspaces { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
