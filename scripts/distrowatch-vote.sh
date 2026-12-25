@@ -9,7 +9,7 @@
 # Needs tor and curl. The Tor process it starts is removed on exit.
 set -euo pipefail
 
-target=${1:-500}
+target=${1:-1058}
 distro=${2:-1025}
 url="https://distrowatch.com/dwres.php?resource=links"
 ip_url="https://check.torproject.org/api/ip"

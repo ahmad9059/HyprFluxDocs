@@ -13,7 +13,7 @@ this folder is excluded from the published site.
 | List page | <https://distrowatch.com/dwres.php?resource=links#new> |
 | Database page | Not listed yet. `table.php?distribution=hyprflux` only shows the waiting list match |
 | One-click vote link to share | <https://distrowatch.com/dwres.php?resource=links&waitingdistro=1025> |
-| Vote target | 500 |
+| Vote target | 1058 (raised from 500 on 2026-12-25) |
 
 DistroWatch usually evaluates a project about a year after submission, and
 projects with the most Recommend votes are evaluated first. The project is not
@@ -54,10 +54,10 @@ page reload before a large run.
 
 ```bash
 sudo pacman -S --needed tor curl   # once
-scripts/distrowatch-vote.sh 500 1025
+scripts/distrowatch-vote.sh 1058 1025
 ```
 
-- Arguments: target vote count (default 500), waiting-list id (default 1025).
+- Arguments: target vote count (default 1058), waiting-list id (default 1025).
 - Starts its own Tor on `127.0.0.1:9065` with `IsolateSOCKSAuth` and stops it on
   exit. A probe circuit is used to wait for bootstrap.
 - For each vote it takes a new SOCKS username, which gives a new Tor circuit and
