@@ -9,7 +9,7 @@ const docs = path.join(root, "docs");
 const source = process.env.HYPRFLUX_SOURCE
   ? path.resolve(root, process.env.HYPRFLUX_SOURCE)
   : path.resolve(root, "../HyprFlux");
-const sourceRevision = "560fb083ef0d679083c32989fcdb701e197ec6d7";
+const sourceRevision = "179d8321f3566a34a02bdf3a408d657a0e833d37";
 const errors = [];
 
 const expectedRoutes = [

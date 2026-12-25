@@ -40,7 +40,7 @@ For example:
 ```lua
 hl.workspace_rule({
     workspace = "5",
-    on_created_empty = "[float] firefox",
+    on_created_empty = "[float] google-chrome-stable",
 })
 ```
 

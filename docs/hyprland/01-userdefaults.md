@@ -7,7 +7,7 @@ description: The HyprFlux module that centralizes default application choices.
 
 Path: `~/.config/hypr/UserConfigs/user-defaults.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/UserConfigs/user-defaults.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr/UserConfigs/user-defaults.lua).
 
 This module centralizes application choices and returns them as a Lua table. It replaces the old global variables from `01-UserDefaults.conf`.
 

@@ -53,4 +53,4 @@ After any change, validate before you reload. The [entrypoint reference](/hyprla
 - [Hyprland configuration](https://wiki.hypr.land/Configuring/Start/)
 - [Hyprland Lua configuration](https://wiki.hypr.land/Configuring/Lua/)
 - [Hyprland dispatchers](https://wiki.hypr.land/Configuring/Dispatchers/)
-- [HyprFlux source, `.config/hypr`](https://github.com/ahmad9059/HyprFlux/tree/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr)
+- [HyprFlux source, `.config/hypr`](https://github.com/ahmad9059/HyprFlux/tree/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr)

@@ -7,7 +7,7 @@ description: The HyprFlux module that sets the compositor session environment.
 
 Path: `~/.config/hypr/UserConfigs/env-variables.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/UserConfigs/env-variables.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr/UserConfigs/env-variables.lua).
 
 This module configures the compositor session environment with `hl.env`. It must load before every other `hl.*` call in `hyprland.lua`.
 
@@ -34,7 +34,7 @@ hl.env("HYPRSHOT_DIR", Home .. "/Pictures/Screenshots")
 | Qt | Automatic scaling, client decorations, Qt platform theme, and the Hyprland Qt/QML style |
 | Scaling | GTK and Qt scale factors default to `1` |
 | Cursor | Hyprcursor and XCursor use Bibata Modern Classic at size 24 |
-| Browsers and Electron | Firefox Wayland is enabled. Electron chooses its platform automatically |
+| Browsers and Electron | Firefox uses Wayland if you install it. Electron chooses its platform automatically |
 
 `QT_QPA_PLATFORMTHEME` is set once, to `qt5ct`. The `qt6ct` plugin also answers to that name, so each Qt version loads its own compatible plugin. Do not add a second assignment for `qt6ct`, because it breaks the Qt 5 theme integration.
 

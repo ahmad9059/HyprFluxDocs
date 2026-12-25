@@ -7,7 +7,7 @@ description: The HyprFlux module for animation curves, leaves, and presets.
 
 Path: `~/.config/hypr/UserConfigs/user-animations.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/UserConfigs/user-animations.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr/UserConfigs/user-animations.lua).
 
 This module enables animations, declares named curves, and maps animation leaves to those curves.
 

@@ -7,7 +7,7 @@ description: The HyprFlux module for gaps, borders, opacity, shadows, blur, and 
 
 Path: `~/.config/hypr/UserConfigs/user-decorations.lua`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/UserConfigs/user-decorations.lua).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr/UserConfigs/user-decorations.lua).
 
 This module owns gaps, borders, opacity, dimming, shadows, blur, and group colors. It imports the static generated HyprFlux palette instead of deriving colors from the current wallpaper.
 

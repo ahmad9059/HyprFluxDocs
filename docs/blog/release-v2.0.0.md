@@ -32,14 +32,15 @@ HyprFlux ISO v2.0.0 installs completely offline, in about a minute. The ISO hold
 - Older NVIDIA cards use Nouveau.
 - AMD and Intel graphics use the Mesa Vulkan drivers. Intel also gets its video acceleration driver.
 
-This release was tested in virtual machines. The NVIDIA and AMD drivers install correctly there, but were not tested on physical cards before the release. Report problems in [GitHub Issues](https://github.com/ahmad9059/HyprFlux/issues).
+This release was tested in virtual machines. The NVIDIA and AMD drivers install correctly there, but were not tested on physical cards before the release. The December 24 build has since been tested on a computer with an NVIDIA card. Report problems in [GitHub Issues](https://github.com/ahmad9059/HyprFlux/issues).
 
 ## Desktop
 
 - Redesigned the Wlogout power menu and added sleep actions that follow the system policy.
 - Improved Waybar, SwayNC, and the Rofi menus.
 - Themed Qt applications with Kvantum and Catppuccin Mocha.
-- Changed the web apps from Chromium to Google Chrome.
+- Made Google Chrome the default browser and moved the web apps to it.
+- Removed Firefox, Chromium, Visual Studio Code, OBS Studio, Kdenlive, 64Gram, Foliate, Vesktop, Free Download Manager, rclone, and Rust, together with their shortcuts. This applies to ISO builds from December 24, 2026. Existing installations keep these applications.
 - The first login applies the wallpaper.
 - The home folder no longer contains files left over from the installation.
 

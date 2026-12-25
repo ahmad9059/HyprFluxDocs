@@ -21,7 +21,9 @@ hyprctl binds
 
 ## Known collisions
 
-The shipped configuration registers each combination once, so it has no collisions. Earlier versions had three. Kdenlive moved to `SUPER+ALT+K`, Obsidian moved to `SUPER+ALT+O`, and wallpaper effects moved to `SUPER+CTRL+W`.
+The shipped configuration registers each combination once, so it has no collisions. In earlier versions, Obsidian and wallpaper effects shared keys with other actions. They are now on `SUPER+ALT+O` and `SUPER+CTRL+W`.
+
+`SUPER+C`, `SUPER+M`, `SUPER+R`, `SUPER+T`, `SUPER+X`, and `SUPER+ALT+K` are free for your own applications.
 
 A later binding does not replace an earlier one automatically. If you bind a combination that is already in use, both actions run on every press.
 
@@ -87,6 +89,7 @@ The number-row shortcuts use keycodes, so they keep their physical positions on 
 | `SUPER+CTRL+[` / `SUPER+CTRL+]` | Move the active window silently to the previous / next workspace |
 | `SUPER+wheel up` / `SUPER+wheel down` | Focus the next / previous existing workspace |
 | `SUPER+.` / `SUPER+,` | Focus the next / previous existing workspace |
+| `SUPER+.` / `SUPER+,` | Focus the next / previous existing workspace |
 
 ## Applications and utilities
 
@@ -95,16 +98,10 @@ The number-row shortcuts use keycodes, so they keep their physical positions on 
 | `SUPER+D` | Rofi application launcher | Rofi |
 | `SUPER+Return` | Default terminal | `user-defaults.lua` |
 | `SUPER+F` | Default file manager | `user-defaults.lua` |
-| `SUPER+ALT+K` | Kdenlive | Kdenlive |
-| `SUPER+B` | Firefox | Firefox |
-| `SUPER+R` | Foliate | Foliate |
+| `SUPER+B` | Google Chrome | `google-chrome-stable` |
 | `SUPER+V` | Clipboard history | Rofi, `cliphist`, and `wl-copy` |
-| `SUPER+C` | Visual Studio Code using X11/Ozone | `code` |
 | `SUPER+ALT+O` | Obsidian using X11/Ozone | Obsidian |
 | `SUPER+S` | Spotify web app in Google Chrome | `google-chrome-stable` |
-| `SUPER+X` | Vesktop | Vesktop |
-| `SUPER+T` | Telegram | `64gram-desktop`, or `telegram-desktop` when 64Gram is not installed |
-| `SUPER+M` | Free Download Manager | `fdm` |
 | `SUPER+E` | Tmuxifier project menu | Kitty and Tmuxifier. Lists the folders in `~/Documents/Projects` |
 | `SUPER+G` | GitHub repository clone menu | GitHub CLI login. Clones into `~/Documents/Projects` |
 | `SUPER+ALT+E` | Open the emoji menu and copy the selection | Rofi and `wl-copy` |

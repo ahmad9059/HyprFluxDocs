@@ -5,7 +5,7 @@
 ## Current Documentation Baseline
 
 - HyprFlux ISO release documented: 2.0.0
-- Source revision: 560fb083ef0d679083c32989fcdb701e197ec6d7
+- Source revision: 179d8321f3566a34a02bdf3a408d657a0e833d37
 - Canonical website: https://www.hyprflux.dev
 - Source repository: https://github.com/ahmad9059/HyprFlux
 - Canonical ISO releases: https://github.com/ahmad9059/HyprFlux-ISO/releases/latest

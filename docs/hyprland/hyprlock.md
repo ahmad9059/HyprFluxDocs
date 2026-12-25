@@ -9,7 +9,7 @@ Repository primary path: `~/.config/hypr/hyprlock.conf`
 
 Repository alternate path: `~/.config/hypr/hyprlock-1080p.conf`
 
-[View the source](https://github.com/ahmad9059/HyprFlux/blob/560fb083ef0d679083c32989fcdb701e197ec6d7/.config/hypr/hyprlock.conf).
+[View the source](https://github.com/ahmad9059/HyprFlux/blob/179d8321f3566a34a02bdf3a408d657a0e833d37/.config/hypr/hyprlock.conf).
 
 Hyprlock is a separate application and keeps its native `.conf` format. The compositor's Lua-only requirement does not convert this file to Lua.
 
