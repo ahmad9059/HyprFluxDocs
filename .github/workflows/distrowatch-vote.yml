@@ -1,0 +1,51 @@
+name: DistroWatch vote
+
+# Casts one DistroWatch waiting-list "Recommend" vote per runner. Each
+# GitHub-hosted runner has its own IP address, and DistroWatch counts one vote
+# per IP. Run it by hand with the number of votes needed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Number of votes to cast
+        required: true
+        default: "2"
+      distro:
+        description: waitingdistro id
+        required: true
+        default: "1025"
+
+permissions: {}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      indices: ${{ steps.plan.outputs.indices }}
+    steps:
+      - id: plan
+        run: echo "indices=[$(seq -s, 1 "$COUNT")]" >> "$GITHUB_OUTPUT"
+        env:
+          COUNT: ${{ inputs.count }}
+
+  vote:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.indices) }}
+    env:
+      DISTRO: ${{ inputs.distro }}
+    steps:
+      - name: Vote
+        run: |
+          ua="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          url="https://distrowatch.com/dwres.php?resource=links"
+          ip=$(curl -fsS -m 15 https://api.ipify.org || true)
+          code=$(curl -sS -m 25 -A "$ua" -e "$url" -o /dev/null -w '%{http_code}' "$url&waitingdistro=$DISTRO" || true)
+          echo "runner_ip=$ip vote_http=$code"
+          test "$code" = 200
