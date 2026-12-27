@@ -65,6 +65,20 @@ The script now:
 The last count seen on the page was 813. The local count file was set to 813
 before the resumed run to 1058.
 
+### Faster parallel version (2026-12-27)
+
+The sequential run slowed down because exits that DistroWatch rejects (HTTP 000)
+were retried again and again. The script now:
+
+- runs `HYPRFLUX_VOTE_WORKERS` (default 12) Tor circuits at once, each with its
+  own SOCKS username;
+- records every exit it tries, including failed ones, under a file lock, so a
+  dead exit is never retried;
+- stops when the target is reached, when no new exit has been tried for 120
+  seconds, or when the workers end.
+
+Local count when the parallel run started: 921, with 1114 exits recorded.
+
 ## The script
 
 `scripts/distrowatch-vote.sh` in the HyprFluxDocs repository:
