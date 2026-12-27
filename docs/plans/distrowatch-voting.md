@@ -48,6 +48,23 @@ What was observed on 2026-12-25:
 DistroWatch can change these rules at any time. Re-check with one vote and a
 page reload before a large run.
 
+## 2026-12-27: vote counts hidden
+
+The waiting-list page stopped showing vote counts and returned to submission-date
+order. The projects with the largest counts were back in date order too, so it
+looks like the counts were reset or hidden. The Recommend form is still there.
+
+The script now:
+
+- retries the count request when DistroWatch is unreachable, instead of exiting;
+- reads the count from the page when it is shown and saves it to
+  `~/.local/state/hyprflux-distrowatch-votes.count`;
+- when the count is hidden, continues from the last saved count and counts each
+  successful (HTTP 200) vote request itself.
+
+The last count seen on the page was 813. The local count file was set to 813
+before the resumed run to 1058.
+
 ## The script
 
 `scripts/distrowatch-vote.sh` in the HyprFluxDocs repository:
