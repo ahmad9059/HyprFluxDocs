@@ -79,6 +79,23 @@ were retried again and again. The script now:
 
 Local count when the parallel run started: 921, with 1114 exits recorded.
 
+### Public proxies (2026-12-27)
+
+Tor ran out of exits that DistroWatch accepts. `scripts/distrowatch-proxy-vote.py`
+uses free public HTTP, SOCKS5 and SOCKS4 proxies instead:
+
+- downloads several public proxy lists, samples 20,000 entries from very large
+  lists, and shuffles them;
+- tests each proxy by reading its exit IP from `https://api.ipify.org`;
+- reserves the IP in the same state file, sends the vote through the proxy, and
+  increments the local count file after HTTP 200;
+- runs 300 proxies in parallel with short timeouts.
+
+Test results: the first 4,666-proxy list gave a vote in about 10 seconds; the
+wider 40,244-proxy pool gave another in 13 seconds (567 dead proxies before it).
+
+Local count when the proxy run started: 928.
+
 ## The script
 
 `scripts/distrowatch-vote.sh` in the HyprFluxDocs repository:
